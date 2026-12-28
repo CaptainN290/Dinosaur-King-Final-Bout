@@ -1,0 +1,22 @@
+# Dinosaur King: Final Bout: project rules (follow always)
+
+Free, non-commercial, open-source Dinosaur King fan game (unofficial).
+
+- 2D story-driven card battler. The player is an original, customisable character who joins Max, Rex and Zoe in an original storyline (no retelling episodes).
+- Stack: Node.js, Express, TypeScript, Phaser, Neon Postgres. One Render Web Service serves both the API and the game.
+- Mobile first (touch, portrait and landscape), plus mouse and keyboard. Keep input separate from game logic so controllers can be added later.
+- Do not draw characters or use official art, logos or music. Use labeled placeholder shapes, list every asset in ART_NEEDED.md (filename, size, description), and tell the owner when one is added.
+- Art: detailed high-resolution pixel art, not chunky 8/16-bit. Visible fine pixel edges, readable faces, bold dark outlines, flat cel shading, strong colors. Character sprites about 384px tall, transparent background. Nearest-neighbor scaling.
+- Keep cards, dinosaurs and dialogue in data files, not code.
+- The owner only has a phone: give tap-by-tap steps for anything they must do.
+- Every zip given to the owner contains every project file, including unchanged ones.
+
+## Approved battle rules
+1v1 rock-paper-scissors; winner hits with that sign's power. Tie: 1 damage each, never a knockout. Element +1 (fire>grass>water>fire, lightning>wind>earth>lightning). Cards: Power (rock +2), Mend (paper heal 2), Spark (scissors +1 energy). Energy +1 on loss or tie, max 3; special replaces the card on a win, is kept on a tie, lost on a loss. 3 stat points: +1 power or +2 HP each.
+
+## Saving
+Guest play with a private save code (no usernames or passwords, no multiplayer). Secrets only in environment variables.
+
+## Later
+- Special moves from the show.
+- Let the player switch their dinosaur's moves.
