@@ -4,10 +4,11 @@ on:
   push:
     paths:
       - '*.zip'
-      - '!*/*.zip' # Only match .zip files in the repository root
+      - '!*/*.zip'
+  workflow_dispatch: # Enables the manual "Run workflow" button in the Actions tab
 
 permissions:
-  contents: write # Allows the workflow to commit and push extracted files
+  contents: write
 
 jobs:
   extract:
@@ -28,7 +29,7 @@ jobs:
       - name: Commit and push extracted files
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
           git add -A
           if ! git diff --cached --quiet; then
             git commit -m "Extract uploaded zip archive(s)"
