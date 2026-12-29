@@ -20,3 +20,9 @@ Guest play with a private save code (no usernames or passwords, no multiplayer).
 ## Later
 - Special moves from the show.
 - Let the player switch their dinosaur's moves.
+
+## UI direction
+- Low-resolution, clearly pixelated. Maroon background with orange teeth top and bottom.
+- Title screen with the owner's logo. Setup and battle are landscape; battle is a card-duel table (rival top, player and hand bottom).
+- Moves are shown as Crush, Sweep and Slash, never "rock, paper, scissors".
+- Art and database work are on hold.

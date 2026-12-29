@@ -1,1 +1,1 @@
-[{"id":"power","name":"Power","sign":"rock","bonus":2},{"id":"mend","name":"Mend","sign":"paper","heal":2},{"id":"spark","name":"Spark","sign":"scissors","energy":1}]
+[{"id":"power","name":"Crush","sign":"rock","bonus":2},{"id":"mend","name":"Sweep","sign":"paper","heal":2},{"id":"spark","name":"Slash","sign":"scissors","energy":1}]

@@ -1,14 +1,15 @@
+import '@fontsource/press-start-2p';
 import Phaser from 'phaser';
 import { TitleScene } from './scenes/TitleScene';
 import { BattleScene } from './scenes/BattleScene';
 
-// Short side is always 720; long side follows the screen.
+// Low resolution scaled up gives the pixel look. Short side is 270.
 function size() {
   const el = document.getElementById('game')!;
-  const w = el.clientWidth || 720, h = el.clientHeight || 1280;
-  const long = Math.round(720 * Math.min(2.2, Math.max(w, h) / Math.min(w, h)));
-  return w > h ? { width: long, height: 720 } : { width: 720, height: long };
+  const w = el.clientWidth || 270, h = el.clientHeight || 480;
+  return w > h ? { width: Math.max(480, Math.round(270 * w / h)), height: 270 } : { width: 270, height: Math.round(270 * h / w) };
 }
+await document.fonts.load('8px "Press Start 2P"').catch(() => {});
 const game = new Phaser.Game({
   type: Phaser.AUTO, parent: 'game', pixelArt: true, scene: [TitleScene, BattleScene],
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, ...size() },

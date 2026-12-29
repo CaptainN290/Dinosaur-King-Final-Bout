@@ -21,6 +21,7 @@ export function fighter(dino: Dino, p = noPoints()): Fighter {
   const power = { rock: dino.power.rock + p.rock, paper: dino.power.paper + p.paper, scissors: dino.power.scissors + p.scissors };
   return { dino, hp, maxHp: hp, power, energy: 0 };
 }
+const move = (cards: Card[], s: Sign) => cards.find(c => c.sign === s)!.name;
 export function aiPick(f: Fighter, rand = Math.random): Pick {
   let n = rand() * (f.power.rock + f.power.paper + f.power.scissors);
   const sign = SIGNS.find(s => (n -= f.power[s]) < 0) ?? 'scissors';
@@ -30,7 +31,7 @@ export function playTurn(a: Fighter, b: Fighter, pa: Pick, pb: Pick, cards: Card
   if (a.hp <= 0 || b.hp <= 0) return 'Battle over';
   if (pa.sign === pb.sign) {
     for (const f of [a, b]) { f.hp = Math.max(1, f.hp - 1); f.energy = Math.min(3, f.energy + 1); }
-    return `Both chose ${pa.sign}. Tie!`;
+    return `Both used ${move(cards, pa.sign)}. Clash!`;
   }
   const aWins = BEATS[pa.sign] === pb.sign;
   const w = aWins ? a : b, l = aWins ? b : a, win = aWins ? pa : pb, lose = aWins ? pb : pa;
@@ -42,5 +43,5 @@ export function playTurn(a: Fighter, b: Fighter, pa: Pick, pb: Pick, cards: Card
   w.hp = Math.min(w.maxHp, w.hp + (fx?.heal ?? 0));
   w.energy = armed ? 0 : Math.min(3, w.energy + (fx?.energy ?? 0));
   l.energy = lostSpecial || fx?.drain ? 0 : Math.min(3, l.energy + 1);
-  return `${pa.sign} vs ${pb.sign}: ${w.dino.name} hits for ${dmg}${armed ? ` with ${fx!.name}` : ''}!`;
+  return `${move(cards, pa.sign)} vs ${move(cards, pb.sign)}: ${w.dino.name} hits for ${dmg}${armed ? ` with ${fx!.name}` : ''}!`;
 }

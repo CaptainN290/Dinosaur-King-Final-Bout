@@ -3,9 +3,7 @@ PNG files go in `public/assets/`.
 
 | Filename | Size | Description |
 |---|---|---|
-| title_bg_landscape.png | 1600x720 | Prehistoric scene; keep key detail in the central 1280x720 |
-| title_bg_portrait.png | 720x1600 | Same scene, tall; keep key detail in the central 720x1280 |
-| title_logo.png | 640x240 | Your own lettering reading "Dinosaur King: Final Bout" (not the official logo), transparent |
+| title_logo.png | 240x120 | Your own lettering reading "Dinosaur King: Final Bout" (not the official logo), transparent |
 | player.png | 256x384 | Your original hero, standing, transparent |
 | max.png | 256x384 | Max slot, standing, transparent, own original artwork |
 | rex.png | 256x384 | Rex slot, standing, transparent, own original artwork |
