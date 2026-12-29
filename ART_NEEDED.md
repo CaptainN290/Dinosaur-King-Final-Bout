@@ -14,3 +14,20 @@ PNG files go in `public/assets/`.
 | tyrannosaurus.png | 384x384 | Rival dinosaur, side view facing left, transparent, own original artwork |
 | spinosaurus.png | 384x384 | Rival dinosaur, side view facing left, transparent, own original artwork |
 | saichania.png | 384x384 | Rival dinosaur, side view facing left, transparent, own original artwork |
+| card_holder.png | 200x100 | Your own holder design that sits behind the three hand cards, transparent |
+| ch1_opening.png | 480x270 | Cutscene: opening |
+| ch1_reunion.png | 480x270 | Cutscene: reunion |
+| ch1_epilogue.png | 480x270 | Cutscene: epilogue |
+| card_<name>.png | 189x264 | Full card face (63x88 shape) for each dinosaur and move, e.g. card_chomp.png, card_crush.png |
+| dialogue_box.png | 460x96 | Dialogue box frame; keep the centre plain for text |
+| icon_player.png | 64x64 | Speaker icon (head and shoulders), own original artwork |
+| icon_max.png | 64x64 | Speaker icon (head and shoulders), own original artwork |
+| icon_rex.png | 64x64 | Speaker icon (head and shoulders), own original artwork |
+| icon_zoe.png | 64x64 | Speaker icon (head and shoulders), own original artwork |
+| icon_dr_taylor.png | 64x64 | Speaker icon (head and shoulders), own original artwork |
+| icon_dr_reese.png | 64x64 | Speaker icon (head and shoulders), own original artwork |
+| icon_dr_cross.png | 64x64 | Speaker icon (head and shoulders), own original artwork |
+| icon_wren.png | 64x64 | Speaker icon (head and shoulders), own original artwork |
+| icon_echelon_agent.png | 64x64 | Speaker icon (head and shoulders), own original artwork |
+| icon_echelon_guard.png | 64x64 | Speaker icon (head and shoulders), own original artwork |
+| icon_unknown.png | 64x64 | Shadowed figure with no identifying features |

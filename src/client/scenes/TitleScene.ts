@@ -6,7 +6,7 @@ export class TitleScene extends Phaser.Scene {
   constructor() { super('title'); }
   preload() { this.load.image('title_logo', 'assets/title_logo.png'); }
   create() {
-    const off = onAction(a => { if (a === 'confirm') this.scene.start('battle'); });
+    const off = onAction(a => { if (a === 'confirm') this.scene.start('menu'); });
     const tap = () => {
       if (this.sys.game.device.fullscreen.available && !this.scale.isFullscreen) this.scale.startFullscreen();
       emit('confirm');

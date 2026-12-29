@@ -26,3 +26,13 @@ Guest play with a private save code (no usernames or passwords, no multiplayer).
 - Title screen with the owner's logo. Setup and battle are landscape; battle is a card-duel table (rival top, player and hand bottom).
 - Moves are shown as Crush, Sweep and Slash, never "rock, paper, scissors".
 - Art and database work are on hold.
+
+## Menu, story and cutscenes
+- Mode select uses square tiles; the highlighted one has an orange outline (keyboard now, controller later).
+- Special moves are their own cards at the side of the field. The card holder is an original design.
+- The story is original and set after the anime. Cutscenes are PNG files the owner supplies (480x270).
+
+## Story canon
+Set years after the anime; Rex's departure stays canon and his return is temporary, with only Ace. Player's partner: Daspletosaurus. Villains: the Echelon (ideological, not money). Their supplier stays unnamed in Chapter 1; clues point to Spectre without confirming. Only species and card mechanics from the anime: no new cards, elements, colour changes, corruption or energy systems. Mature, not grim. The owner keeps the full outline; do not publish its twist. Story wins unlock dinosaurs for other modes.
+- Dialogue shows a speaker icon and uses owner-supplied box art.
+- When your dinosaur falls and you have others, pick the next from a rotating ring of cards over a darkened screen.
