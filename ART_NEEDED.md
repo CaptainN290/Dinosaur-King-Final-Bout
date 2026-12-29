@@ -14,7 +14,7 @@ PNG files go in `public/assets/`.
 | tyrannosaurus.png | 384x384 | Rival dinosaur, side view facing left, transparent, own original artwork |
 | spinosaurus.png | 384x384 | Rival dinosaur, side view facing left, transparent, own original artwork |
 | saichania.png | 384x384 | Rival dinosaur, side view facing left, transparent, own original artwork |
-| card_holder.png | 200x100 | Your own holder design that sits behind the three hand cards, transparent |
+| card_holder.png | 200x106 | Your own holder design; leave about 15px visible around the three cards |
 | ch1_opening.png | 480x270 | Cutscene: opening |
 | ch1_reunion.png | 480x270 | Cutscene: reunion |
 | ch1_epilogue.png | 480x270 | Cutscene: epilogue |
@@ -31,3 +31,7 @@ PNG files go in `public/assets/`.
 | icon_echelon_agent.png | 64x64 | Speaker icon (head and shoulders), own original artwork |
 | icon_echelon_guard.png | 64x64 | Speaker icon (head and shoulders), own original artwork |
 | icon_unknown.png | 64x64 | Shadowed figure with no identifying features |
+| menu_story.png | 64x64 | Menu icon for Story, transparent |
+| menu_practice.png | 64x64 | Menu icon for Practice, transparent |
+| menu_cards.png | 64x64 | Menu icon for Cards, transparent |
+| menu_options.png | 64x64 | Menu icon for Options, transparent |

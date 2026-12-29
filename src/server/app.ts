@@ -8,7 +8,7 @@ import { validPoints } from '../shared/battle.js';
 
 const load = (f: string) => JSON.parse(readFileSync(`data/${f}.json`, 'utf8')) as { id: string; enemy?: boolean }[];
 const playable = load('dinosaurs').map(d => d.id);
-const starters = load('cards').map(c => c.id);
+const starters = load('cards').slice(0, 3).map(c => c.id);
 const hash = (code: string) => createHash('sha256').update(code).digest('hex');
 async function find(req: Request) {
   const code = req.get('authorization')?.replace('Bearer ', '') ?? '';

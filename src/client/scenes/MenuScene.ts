@@ -3,11 +3,12 @@ import { onAction } from '../input/actions';
 import { backdrop, text } from '../ui';
 
 // [label, scene]. An empty scene means not built yet.
-const MODES = [['STORY', 'story'], ['PRACTICE', 'battle'], ['CARDS', ''], ['OPTIONS', '']];
+const MODES = [['STORY', 'story'], ['PRACTICE', 'battle'], ['CARDS', 'cards'], ['OPTIONS', '']];
 
 export class MenuScene extends Phaser.Scene {
   private focus = 0; private note = '';
   constructor() { super('menu'); }
+  preload() { MODES.forEach(([m]) => this.load.image(`menu_${m.toLowerCase()}`, `assets/menu_${m.toLowerCase()}.png`)); }
   create() {
     this.note = '';
     const off = onAction(a => {
@@ -36,7 +37,9 @@ export class MenuScene extends Phaser.Scene {
       const on = i === this.focus;
       this.add.rectangle(x, y, 96, 96, 0x3a0a12).setStrokeStyle(on ? 6 : 2, on ? 0xff9a2e : 0x23050a)
         .setInteractive({ useHandCursor: true }).on('pointerup', () => this.choose(i));
-      text(this, x, y, label);
+      const key = `menu_${label.toLowerCase()}`, art = this.textures.exists(key);
+      if (art) this.add.image(x, y - 10, key).setDisplaySize(64, 64);
+      text(this, x, art ? y + 36 : y, label);
     });
     text(this, w / 2, h - 32, this.note);
   }

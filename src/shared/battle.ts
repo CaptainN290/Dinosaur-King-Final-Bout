@@ -27,21 +27,21 @@ export function aiPick(f: Fighter, rand = Math.random): Pick {
   const sign = SIGNS.find(s => (n -= f.power[s]) < 0) ?? 'scissors';
   return { sign, special: f.energy >= 3 };
 }
-export function playTurn(a: Fighter, b: Fighter, pa: Pick, pb: Pick, cards: Card[]): string {
+export function playTurn(a: Fighter, b: Fighter, pa: Pick, pb: Pick, cards: Card[], foeCards = cards): string {
   if (a.hp <= 0 || b.hp <= 0) return 'Battle over';
   if (pa.sign === pb.sign) {
     for (const f of [a, b]) { f.hp = Math.max(1, f.hp - 1); f.energy = Math.min(3, f.energy + 1); }
-    return `Both used ${move(cards, pa.sign)}. Clash!`;
+    return `${move(cards, pa.sign)} meets ${move(foeCards, pb.sign)}. Clash!`;
   }
   const aWins = BEATS[pa.sign] === pb.sign;
   const w = aWins ? a : b, l = aWins ? b : a, win = aWins ? pa : pb, lose = aWins ? pb : pa;
   const armed = win.special && w.energy >= 3;
   const lostSpecial = lose.special && l.energy >= 3;
-  const fx: Effect | undefined = armed ? w.dino.special : cards.find(c => c.sign === win.sign);
+  const fx: Effect | undefined = armed ? w.dino.special : (aWins ? cards : foeCards).find(c => c.sign === win.sign);
   const dmg = w.power[win.sign] + (STRONG[w.dino.element] === l.dino.element ? 1 : 0) + (fx?.bonus ?? 0);
   l.hp = Math.max(0, l.hp - dmg);
   w.hp = Math.min(w.maxHp, w.hp + (fx?.heal ?? 0));
   w.energy = armed ? 0 : Math.min(3, w.energy + (fx?.energy ?? 0));
   l.energy = lostSpecial || fx?.drain ? 0 : Math.min(3, l.energy + 1);
-  return `${move(cards, pa.sign)} vs ${move(cards, pb.sign)}: ${w.dino.name} hits for ${dmg}${armed ? ` with ${fx!.name}` : ''}!`;
+  return `${move(cards, pa.sign)} vs ${move(foeCards, pb.sign)}: ${w.dino.name} hits for ${dmg}${armed ? ` with ${fx!.name}` : ''}!`;
 }

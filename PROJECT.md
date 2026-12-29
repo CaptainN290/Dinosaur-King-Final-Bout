@@ -9,7 +9,7 @@ Free, non-commercial, open-source Dinosaur King fan game (unofficial).
 - Art: detailed high-resolution pixel art, not chunky 8/16-bit. Visible fine pixel edges, readable faces, bold dark outlines, flat cel shading, strong colors. Character sprites about 384px tall, transparent background. Nearest-neighbor scaling.
 - Keep cards, dinosaurs and dialogue in data files, not code.
 - The owner only has a phone: give tap-by-tap steps for anything they must do.
-- Every zip given to the owner contains every project file, including unchanged ones.
+- Zips contain only the files changed since the last one.
 
 ## Approved battle rules
 1v1 rock-paper-scissors; winner hits with that sign's power. Tie: 1 damage each, never a knockout. Element +1 (fire>grass>water>fire, lightning>wind>earth>lightning). Cards: Power (rock +2), Mend (paper heal 2), Spark (scissors +1 energy). Energy +1 on loss or tie, max 3; special replaces the card on a win, is kept on a tie, lost on a loss. 3 stat points: +1 power or +2 HP each.
@@ -36,3 +36,5 @@ Guest play with a private save code (no usernames or passwords, no multiplayer).
 Set years after the anime; Rex's departure stays canon and his return is temporary, with only Ace. Player's partner: Daspletosaurus. Villains: the Echelon (ideological, not money). Their supplier stays unnamed in Chapter 1; clues point to Spectre without confirming. Only species and card mechanics from the anime: no new cards, elements, colour changes, corruption or energy systems. Mature, not grim. The owner keeps the full outline; do not publish its twist. Story wins unlock dinosaurs for other modes.
 - Dialogue shows a speaker icon and uses owner-supplied box art.
 - When your dinosaur falls and you have others, pick the next from a rotating ring of cards over a darkened screen.
+- Stat points (3 per dinosaur) and move loadouts are set in the Cards catalog, not before battle.
+- Dialogue voices: Max upbeat and impulsive, Rex careful and dry, Zoe bossy and caring. Use banter, interruptions and short plain reactions; no speeches or neat aphorisms; no quoted anime lines.
