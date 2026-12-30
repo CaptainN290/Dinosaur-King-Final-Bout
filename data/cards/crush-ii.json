@@ -1,6 +1,7 @@
 {
  "id": "crush2",
- "name": "Crush II",
+ "name": "Spiked Tail Smash",
  "sign": "rock",
- "drain": true
+ "drain": true,
+ "short": "Spiked\nSmash"
 }

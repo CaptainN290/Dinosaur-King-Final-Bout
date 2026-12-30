@@ -1,6 +1,6 @@
 export type Sign = 'rock' | 'paper' | 'scissors';
 export type Effect = { name: string; bonus?: number; heal?: number; energy?: number; drain?: boolean };
-export type Card = Effect & { id: string; sign: Sign; starter?: boolean };
+export type Card = Effect & { id: string; sign: Sign; starter?: boolean; short?: string };
 export type Dino = { id: string; name: string; element: string; hp: number; enemy?: boolean; power: Record<Sign, number>; special: Effect };
 export type Points = Record<Sign | 'hp', number>;
 export type Fighter = { dino: Dino; hp: number; maxHp: number; power: Record<Sign, number>; energy: number };
@@ -27,7 +27,7 @@ export function aiPick(f: Fighter, rand = Math.random): Pick {
   const sign = SIGNS.find(s => (n -= f.power[s]) < 0) ?? 'scissors';
   return { sign, special: f.energy >= 3 };
 }
-export function playTurn(a: Fighter, b: Fighter, pa: Pick, pb: Pick, cards: Card[], foeCards = cards): string {
+export function playTurn(a: Fighter, b: Fighter, pa: Pick, pb: Pick, cards: Card[], foeCards = cards, boost = ''): string {
   if (a.hp <= 0 || b.hp <= 0) return 'Battle over';
   if (pa.sign === pb.sign) {
     for (const f of [a, b]) { f.hp = Math.max(1, f.hp - 1); f.energy = Math.min(3, f.energy + 1); }
@@ -38,10 +38,10 @@ export function playTurn(a: Fighter, b: Fighter, pa: Pick, pb: Pick, cards: Card
   const armed = win.special && w.energy >= 3;
   const lostSpecial = lose.special && l.energy >= 3;
   const fx: Effect | undefined = armed ? w.dino.special : (aWins ? cards : foeCards).find(c => c.sign === win.sign);
-  const dmg = w.power[win.sign] + (STRONG[w.dino.element] === l.dino.element ? 1 : 0) + (fx?.bonus ?? 0);
+  const dmg = w.power[win.sign] + (STRONG[w.dino.element] === l.dino.element ? 1 : 0) + (fx?.bonus ?? 0) + (w.dino.element === boost ? 1 : 0);
   l.hp = Math.max(0, l.hp - dmg);
   w.hp = Math.min(w.maxHp, w.hp + (fx?.heal ?? 0));
   w.energy = armed ? 0 : Math.min(3, w.energy + (fx?.energy ?? 0));
   l.energy = lostSpecial || fx?.drain ? 0 : Math.min(3, l.energy + 1);
-  return `${move(cards, pa.sign)} vs ${move(foeCards, pb.sign)}: ${w.dino.name} hits for ${dmg}${armed ? ` with ${fx!.name}` : ''}!`;
+  return `${w.dino.name} uses ${fx?.name}: ${dmg} damage!`;
 }

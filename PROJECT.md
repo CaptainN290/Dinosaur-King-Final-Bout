@@ -39,3 +39,6 @@ Set years after the anime; Rex's departure stays canon and his return is tempora
 - Stat points (3 per dinosaur) and move loadouts are set in the Cards catalog, not before battle.
 - Dialogue voices: Max upbeat and impulsive, Rex careful and dry, Zoe bossy and caring. Use banter, interruptions and short plain reactions; no speeches or neat aphorisms; no quoted anime lines.
 - One JSON file per dinosaur in data/dinosaurs/ and per card in data/cards/.
+- Move and special move names come from the anime; effects and visuals are our own.
+- Each episode has its own background and battlefield (data/battlefields/, +1 damage to one element).
+- Studio logo, then title; fades between screens. Music is public/assets/music.mp3.

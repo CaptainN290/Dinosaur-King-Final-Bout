@@ -1,0 +1,16 @@
+{
+ "id": "allosaurus",
+ "name": "Allosaurus",
+ "enemy": true,
+ "element": "wind",
+ "hp": 22,
+ "power": {
+  "rock": 3,
+  "paper": 4,
+  "scissors": 5
+ },
+ "special": {
+  "name": "Tornado Toss",
+  "bonus": 5
+ }
+}

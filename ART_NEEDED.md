@@ -18,7 +18,7 @@ PNG files go in `public/assets/`.
 | ch1_opening.png | 480x270 | Cutscene: opening |
 | ch1_reunion.png | 480x270 | Cutscene: reunion |
 | ch1_epilogue.png | 480x270 | Cutscene: epilogue |
-| card_<name>.png | 189x264 | Full card face (63x88 shape) for each dinosaur and move, e.g. card_chomp.png, card_crush.png |
+| card_<name>.png | 189x264 | Full card face (63x88 shape) for each dinosaur and move, e.g. card_chomp.png, card_tail_smash.png |
 | dialogue_box.png | 460x96 | Dialogue box frame; keep the centre plain for text |
 | icon_player.png | 64x64 | Speaker icon (head and shoulders), own original artwork |
 | icon_max.png | 64x64 | Speaker icon (head and shoulders), own original artwork |
@@ -35,3 +35,14 @@ PNG files go in `public/assets/`.
 | menu_practice.png | 64x64 | Menu icon for Practice, transparent |
 | menu_cards.png | 64x64 | Menu icon for Cards, transparent |
 | menu_options.png | 64x64 | Menu icon for Options, transparent |
+| music.mp3 | audio | Your own looping music track |
+| bg_card_detail.png | 480x270 | Background for the stat points screen |
+| bg_excavation.png | 480x270 | Background for the excavation episode and battlefield |
+| bg_camp.png | 480x270 | Background for the camp episode and battlefield |
+| bg_relay.png | 480x270 | Background for the relay episode and battlefield |
+| bg_quarry.png | 480x270 | Background for the quarry episode and battlefield |
+| bg_lab.png | 480x270 | Background for the lab episode and battlefield |
+| bg_launch.png | 480x270 | Background for the launch episode and battlefield |
+| bg_dawn.png | 480x270 | Background for the dawn episode and battlefield |
+| daspletosaurus.png | 384x384 | Full body dinosaur, side view, transparent, own original artwork |
+| allosaurus.png | 384x384 | Full body dinosaur, side view, transparent, own original artwork |

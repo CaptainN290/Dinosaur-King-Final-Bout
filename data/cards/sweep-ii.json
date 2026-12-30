@@ -1,6 +1,7 @@
 {
  "id": "sweep2",
- "name": "Sweep II",
+ "name": "Neck Crusher",
  "sign": "paper",
- "heal": 4
+ "heal": 4,
+ "short": "Neck\nCrush"
 }

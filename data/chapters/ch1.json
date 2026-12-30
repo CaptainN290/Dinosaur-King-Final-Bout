@@ -1,78 +1,391 @@
-{"title":"A New Challenger","parts":[
-{"name":"Prologue: Discovery","place":"Taylor Excavation","art":"ch1_opening","lines":[
-["Dr. Taylor","Gently, gently! That rock waited millions of years. It can wait ten more seconds."],
-["{name}","Dr. Taylor... someone's already dug here. Look at the edges."],
-["Zoe","Ugh, I knew it. Max, stop poking it and look."],
-["Max","I'm looking! I'm looking with a stick."],
-["Echelon Agent","Move away from the trench. That card is ours."],
-["{name}","Yours? Then why's it buried under our site?"],
-["","The card flares. A Daspletosaurus bursts free, and the trench wall drops onto a digger's leg."],
-["Max","No Chomp, no problem... okay, big problem. Here, take my Dino Holder!"],
-["{name}","I've never done this!"],
-["Max","You'll figure it out. Go!"]],
-"battle":{"foe":"saichania","rival":"Echelon Agent","hp":19},
-"after":[["Max","Ha! First battle! Did you SEE that?"],["Zoe","Max. The digger. His leg."],["Max","...Yeah. Sorry. Is he okay?"],["Dr. Taylor","He will be. Not this month."],["Zoe","{name}, you checked the ground before you moved. Good. Somebody here has to."]],"unlock":["saichania","daspletosaurus","crush2"]},
-{"name":"Reunion","place":"Dig Camp, Night","art":"ch1_reunion","lines":[
-["Rex","Your dad still can't work a tent zipper, huh?"],
-["Max","...Rex?"],
-["Rex","Hey, Max."],
-["Max","You said one trip. That was IT. I said goodbye like an idiot, I cried on Ace!"],
-["Rex","He remembers. My parents spent years rebuilding the machine."],
-["Zoe","You could've led with 'I missed you.'"],
-["Rex","...I did. A lot."],
-["Zoe","Okay. Good. Don't make me cry, I'm still mad. Where's Chomp? Paris?"],
-["Rex","Home, with my parents. I only brought Ace. Someone ahead of our time is sending cards back, Zoe. We couldn't risk more."],
-["Dr. Reese","Before you three run off: {name}, this spare Holder's set to you. Please bring it, and yourself, back in one piece."],
-["Max","Welcome to the D-Team! There's no test. Well. You already did the test."]]},
-{"name":"The Missing Cards","place":"Echelon Relay Station","lines":[
-["Zoe","Dozens of deliveries. No dig sites. No sender. Who ships dinosaurs like socks?"],
-["{name}","Nobody digs up this many. Not in ten years."],
-["Rex","Wait. Scroll back. That header code... that's Space Pirate."],
-["Max","Spectre. Oh, I knew that guy wasn't done!"],
-["Rex","We don't know that."],
-["Max","Come on, Rex!"],
-["Rex","Someone might want us charging at him. You'd be first."],
-["Dr. Cross","Keep the logs. You won't get a name from me."]]},
-{"name":"Dinosaur in Trouble","place":"Flooded Quarry","lines":[
-["{name}","He won't settle. He keeps watching their trucks."],
-["Zoe","Because they had him first. Did you think about that?"],
-["{name}","All night. What if I just took him again?"],
-["Zoe","...Then you let him choose. That's the only way it's fair. Paris would tell you the same, loudly."],
-["Dr. Cross","Sweet. That animal is better built to survive than any of you."],
-["Max","Hey! You're one of us, lady!"],
-["Dr. Cross","For now. That's rather the problem."]],
-"battle":{"foe":"spinosaurus","rival":"Dr. Cross"},
-"after":[["","The Daspletosaurus lowers his head to your Holder, and waits."],["{name}","You're sure? ...Okay. Partners."],["Max","Aw, look at him! He totally likes you."]],"unlock":["spinosaurus","sweep2"]},
-{"name":"The Echelon's Ambition","place":"Echelon Habitat Lab","lines":[
-["Max","Cool, feeding ramps. Wait. Why's there so many?"],
-["Zoe","It's a nursery. They're not keeping these dinosaurs. They're planning to let them breed."],
-["Wren (recording)","People forgot how to be afraid. I watched them forget. I'm going to remind them."],
-["Max","That's messed up."],
-["{name}","These notes list storms. Next month's storms."],
-["Rex","Nobody here can know that. I don't even know that."],
-["Zoe","Rex. You're scared."],
-["Rex","Yeah."],
-["Echelon Guard","Then you've read too much."]],
-"battle":{"foe":"saichania","rival":"Echelon Guard"},
-"after":[["Rex","If their friend knows what happens next, they knew we'd come here."]]},
-{"name":"The Final Bout","place":"Echelon Launch Yard","lines":[
-["Wren","Rex. You got out of this century. Why come back to it?"],
-["Rex","My friends are in it."],
-["Wren","Friends. And when the crops fail, will they share?"],
-["Max","Yeah! Duh! What's wrong with you?"],
-["Wren","And you, {name}? You've read the bones. You know how it ends for the soft."],
-["{name}","I know the strongest ones are in the ground too."],
-["Wren","My supplier disagrees. They've given me far more than cards."],
-["Zoe","So give us a name."],
-["Wren","Beat me, and you still leave without it."]],
-"battle":{"foe":"tyrannosaurus","rival":"Director Wren","hp":32},
-"after":[["Wren","Enjoy it. You've won an afternoon."],["","Smoke rolls across the yard. When it clears, Wren is gone."],["Max","Get back here!"]],"unlock":["tyrannosaurus","slash2"]},
-{"name":"Epilogue","place":"Taylor Excavation","art":"ch1_epilogue","lines":[
-["Max","We won! I'm calling it. Nobody argue, I'm getting snacks."],
-["Zoe","You're getting everyone snacks."],
-["Rex","Hang on. It's my parents. 'This may be bigger than we thought. Don't trust what looks obvious.'"],
-["Max","...So, big snacks."],
-["","Elsewhere, a channel opens."],
-["Dr. Cross","The D-Team disrupted the operation."],
-["???","Yes. They were supposed to."]]}
-]}
+{
+ "title": "A New Challenger",
+ "parts": [
+  {
+   "name": "Prologue: Discovery",
+   "place": "Taylor Excavation",
+   "art": "ch1_opening",
+   "lines": [
+    [
+     "Dr. Taylor",
+     "Gently, gently! That rock waited millions of years. It can wait ten more seconds."
+    ],
+    [
+     "{name}",
+     "Dr. Taylor... someone's already dug here. Look at the edges."
+    ],
+    [
+     "Zoe",
+     "Ugh, I knew it. Max, stop poking it and look."
+    ],
+    [
+     "Max",
+     "I'm looking! I'm looking with a stick."
+    ],
+    [
+     "Echelon Agent",
+     "Move away from the trench. That card is ours."
+    ],
+    [
+     "{name}",
+     "Yours? Then why's it buried under our site?"
+    ],
+    [
+     "",
+     "The card flares. A Daspletosaurus bursts free, and the trench wall drops onto a digger's leg."
+    ],
+    [
+     "Max",
+     "No Chomp, no problem... okay, big problem. Here, take my Dino Holder!"
+    ],
+    [
+     "{name}",
+     "I've never done this!"
+    ],
+    [
+     "Max",
+     "You'll figure it out. Go!"
+    ]
+   ],
+   "battle": {
+    "foe": "saichania",
+    "rival": "Echelon Agent",
+    "hp": 19
+   },
+   "after": [
+    [
+     "Max",
+     "Ha! First battle! Did you SEE that?"
+    ],
+    [
+     "Zoe",
+     "Max. The digger. His leg."
+    ],
+    [
+     "Max",
+     "...Yeah. Sorry. Is he okay?"
+    ],
+    [
+     "Dr. Taylor",
+     "He will be. Not this month."
+    ],
+    [
+     "Zoe",
+     "{name}, you checked the ground before you moved. Good. Somebody here has to."
+    ]
+   ],
+   "unlock": [
+    "saichania",
+    "daspletosaurus",
+    "crush2"
+   ],
+   "field": "excavation"
+  },
+  {
+   "name": "Reunion",
+   "place": "Dig Camp, Night",
+   "art": "ch1_reunion",
+   "lines": [
+    [
+     "Rex",
+     "Your dad still can't work a tent zipper, huh?"
+    ],
+    [
+     "Max",
+     "...Rex?"
+    ],
+    [
+     "Rex",
+     "Hey, Max."
+    ],
+    [
+     "Max",
+     "You said one trip. That was IT. I said goodbye like an idiot, I cried on Ace!"
+    ],
+    [
+     "Rex",
+     "He remembers. My parents spent years rebuilding the machine."
+    ],
+    [
+     "Zoe",
+     "You could've led with 'I missed you.'"
+    ],
+    [
+     "Rex",
+     "...I did. A lot."
+    ],
+    [
+     "Zoe",
+     "Okay. Good. Don't make me cry, I'm still mad. Where's Chomp? Paris?"
+    ],
+    [
+     "Rex",
+     "Home, with my parents. I only brought Ace. Someone ahead of our time is sending cards back, Zoe. We couldn't risk more."
+    ],
+    [
+     "Dr. Reese",
+     "Before you three run off: {name}, this spare Holder's set to you. Please bring it, and yourself, back in one piece."
+    ],
+    [
+     "Max",
+     "Welcome to the D-Team! There's no test. Well. You already did the test."
+    ]
+   ],
+   "field": "camp"
+  },
+  {
+   "name": "The Missing Cards",
+   "place": "Echelon Relay Station",
+   "lines": [
+    [
+     "Zoe",
+     "Dozens of deliveries. No dig sites. No sender. Who ships dinosaurs like socks?"
+    ],
+    [
+     "{name}",
+     "Nobody digs up this many. Not in ten years."
+    ],
+    [
+     "Rex",
+     "Wait. Scroll back. That header code... that's Space Pirate."
+    ],
+    [
+     "Max",
+     "Spectre. Oh, I knew that guy wasn't done!"
+    ],
+    [
+     "Rex",
+     "We don't know that."
+    ],
+    [
+     "Max",
+     "Come on, Rex!"
+    ],
+    [
+     "Rex",
+     "Someone might want us charging at him. You'd be first."
+    ],
+    [
+     "Dr. Cross",
+     "Keep the logs. You won't get a name from me."
+    ]
+   ],
+   "field": "relay"
+  },
+  {
+   "name": "Dinosaur in Trouble",
+   "place": "Flooded Quarry",
+   "lines": [
+    [
+     "{name}",
+     "He won't settle. He keeps watching their trucks."
+    ],
+    [
+     "Zoe",
+     "Because they had him first. Did you think about that?"
+    ],
+    [
+     "{name}",
+     "All night. What if I just took him again?"
+    ],
+    [
+     "Zoe",
+     "...Then you let him choose. That's the only way it's fair. Paris would tell you the same, loudly."
+    ],
+    [
+     "Dr. Cross",
+     "Sweet. That animal is better built to survive than any of you."
+    ],
+    [
+     "Max",
+     "Hey! You're one of us, lady!"
+    ],
+    [
+     "Dr. Cross",
+     "For now. That's rather the problem."
+    ]
+   ],
+   "battle": {
+    "foe": "spinosaurus",
+    "rival": "Dr. Cross"
+   },
+   "after": [
+    [
+     "",
+     "The Daspletosaurus lowers his head to your Holder, and waits."
+    ],
+    [
+     "{name}",
+     "You're sure? ...Okay. Partners."
+    ],
+    [
+     "Max",
+     "Aw, look at him! He totally likes you."
+    ]
+   ],
+   "unlock": [
+    "spinosaurus",
+    "sweep2"
+   ],
+   "field": "quarry"
+  },
+  {
+   "name": "The Echelon's Ambition",
+   "place": "Echelon Habitat Lab",
+   "lines": [
+    [
+     "Max",
+     "Cool, feeding ramps. Wait. Why's there so many?"
+    ],
+    [
+     "Zoe",
+     "It's a nursery. They're not keeping these dinosaurs. They're planning to let them breed."
+    ],
+    [
+     "Wren (recording)",
+     "People forgot how to be afraid. I watched them forget. I'm going to remind them."
+    ],
+    [
+     "Max",
+     "That's messed up."
+    ],
+    [
+     "{name}",
+     "These notes list storms. Next month's storms."
+    ],
+    [
+     "Rex",
+     "Nobody here can know that. I don't even know that."
+    ],
+    [
+     "Zoe",
+     "Rex. You're scared."
+    ],
+    [
+     "Rex",
+     "Yeah."
+    ],
+    [
+     "Echelon Guard",
+     "Then you've read too much."
+    ]
+   ],
+   "battle": {
+    "foe": "allosaurus",
+    "rival": "Echelon Guard"
+   },
+   "after": [
+    [
+     "Rex",
+     "If their friend knows what happens next, they knew we'd come here."
+    ]
+   ],
+   "field": "lab",
+   "unlock": [
+    "allosaurus"
+   ]
+  },
+  {
+   "name": "The Final Bout",
+   "place": "Echelon Launch Yard",
+   "lines": [
+    [
+     "Wren",
+     "Rex. You got out of this century. Why come back to it?"
+    ],
+    [
+     "Rex",
+     "My friends are in it."
+    ],
+    [
+     "Wren",
+     "Friends. And when the crops fail, will they share?"
+    ],
+    [
+     "Max",
+     "Yeah! Duh! What's wrong with you?"
+    ],
+    [
+     "Wren",
+     "And you, {name}? You've read the bones. You know how it ends for the soft."
+    ],
+    [
+     "{name}",
+     "I know the strongest ones are in the ground too."
+    ],
+    [
+     "Wren",
+     "My supplier disagrees. They've given me far more than cards."
+    ],
+    [
+     "Zoe",
+     "So give us a name."
+    ],
+    [
+     "Wren",
+     "Beat me, and you still leave without it."
+    ]
+   ],
+   "battle": {
+    "foe": "tyrannosaurus",
+    "rival": "Director Wren",
+    "hp": 32
+   },
+   "after": [
+    [
+     "Wren",
+     "Enjoy it. You've won an afternoon."
+    ],
+    [
+     "",
+     "Smoke rolls across the yard. When it clears, Wren is gone."
+    ],
+    [
+     "Max",
+     "Get back here!"
+    ]
+   ],
+   "unlock": [
+    "tyrannosaurus",
+    "slash2"
+   ],
+   "field": "launch"
+  },
+  {
+   "name": "Epilogue",
+   "place": "Taylor Excavation",
+   "art": "ch1_epilogue",
+   "lines": [
+    [
+     "Max",
+     "We won! I'm calling it. Nobody argue, I'm getting snacks."
+    ],
+    [
+     "Zoe",
+     "You're getting everyone snacks."
+    ],
+    [
+     "Rex",
+     "Hang on. It's my parents. 'This may be bigger than we thought. Don't trust what looks obvious.'"
+    ],
+    [
+     "Max",
+     "...So, big snacks."
+    ],
+    [
+     "",
+     "Elsewhere, a channel opens."
+    ],
+    [
+     "Dr. Cross",
+     "The D-Team disrupted the operation."
+    ],
+    [
+     "???",
+     "Yes. They were supposed to."
+    ]
+   ],
+   "field": "dawn"
+  }
+ ]
+}

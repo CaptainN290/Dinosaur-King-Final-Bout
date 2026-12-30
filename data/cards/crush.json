@@ -1,7 +1,8 @@
 {
  "id": "power",
- "name": "Crush",
+ "name": "Tail Smash",
  "sign": "rock",
  "bonus": 2,
- "starter": true
+ "starter": true,
+ "short": "Tail\nSmash"
 }

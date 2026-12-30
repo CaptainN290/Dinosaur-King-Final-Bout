@@ -1,12 +1,13 @@
 /// <reference types="vite/client" />
 import Phaser from 'phaser';
 import { onAction, type Action } from '../input/actions';
-import { backdrop, text } from '../ui';
+import { fields } from '../data';
+import { backdrop, text, scenery } from '../ui';
 import { chapters as story } from '../data';
 import { load, store } from '../progress';
 
 type Line = [string, string];
-type Part = { name: string; place: string; art?: string; lines: Line[]; battle?: { foe: string; rival: string; hp?: number }; after?: Line[]; unlock?: string[] };
+type Part = { name: string; place: string; art?: string; field: string; lines: Line[]; battle?: { foe: string; rival: string; hp?: number }; after?: Line[]; unlock?: string[] };
 // Add a chapter by adding a JSON file in data/chapters.
 const chapters = story as { title: string; parts: Part[] }[];
 const parts = chapters.flatMap(c => c.parts);
@@ -22,6 +23,7 @@ export class StoryScene extends Phaser.Scene {
   preload() { parts.forEach(p => p.art && this.load.image(p.art, `assets/${p.art}.png`));
     speakers.forEach(s => this.load.image(`icon_${slug(s)}`, `assets/icon_${slug(s)}.png`));
     this.load.image('dialogue_box', 'assets/dialogue_box.png');
+    fields.forEach(f => this.load.image(`bg_${f.id}`, `assets/bg_${f.id}.png`));
   }
   create() {
     const p = load();
@@ -51,7 +53,7 @@ export class StoryScene extends Phaser.Scene {
   private advance() {
     if (++this.i < this.lines!.length) { this.draw(); return; }
     const b = parts[this.part].battle;
-    if (!this.post && b) this.scene.start('battle', { story: { ...b, part: this.part } });
+    if (!this.post && b) this.scene.start('battle', { story: { ...b, part: this.part, field: parts[this.part].field } });
     else this.finish();
   }
   private finish() {
@@ -72,7 +74,10 @@ export class StoryScene extends Phaser.Scene {
   private drawTalk(w: number, h: number) {
     const p = parts[this.part], [who, line] = this.lines![this.i], name = load().name;
     if (p.art && this.textures.exists(p.art)) this.add.image(w / 2, h / 2, p.art).setDisplaySize(480, 270);
-    else text(this, w / 2, 80, p.place.toUpperCase(), 16, '#ff9a2e');
+    else {
+      scenery(this, fields.find(f => f.id === p.field)!, w, h);
+      text(this, w / 2, 80, p.place.toUpperCase(), 16, '#ff9a2e');
+    }
     if (this.textures.exists('dialogue_box')) this.add.image(w / 2, 202, 'dialogue_box').setDisplaySize(460, 96);
     else this.add.rectangle(w / 2, 202, 460, 96, 0x23050a, 0.94).setStrokeStyle(3, 0xf07d18);
     const cx = who ? w / 2 + 35 : w / 2;

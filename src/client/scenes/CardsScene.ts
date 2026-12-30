@@ -7,7 +7,7 @@ import { backdrop, text } from '../ui';
 import { dinos, cards } from '../data';
 const TYPE = { rock: 'CRUSH', paper: 'SWEEP', scissors: 'SLASH' };
 const COLOR = { rock: 0x9b2d20, paper: 0x1f5f99, scissors: 0x2f7a35 };
-const art = (name: string) => `card_${name.toLowerCase().replace(' ', '_')}`;
+const art = (name: string) => `card_${name.toLowerCase().replace(/ /g, '_')}`;
 const save = (id: string, g: Gear) => { const p = load(); p.gear[id] = g; store(p); };
 
 export class CardsScene extends Phaser.Scene {
@@ -16,6 +16,8 @@ export class CardsScene extends Phaser.Scene {
   private list?: Phaser.GameObjects.Container; private tileY: number[] = []; private note = '';
   constructor() { super('cards'); }
   preload() {
+    dinos.forEach(d => this.load.image(d.id, `assets/${d.id}.png`));
+    this.load.image('bg_card_detail', 'assets/bg_card_detail.png');
     dinos.forEach(d => this.load.image(`card_${d.id}`, `assets/card_${d.id}.png`));
     cards.forEach(c => this.load.image(art(c.name), `assets/${art(c.name)}.png`));
   }
@@ -82,7 +84,7 @@ export class CardsScene extends Phaser.Scene {
     const mineFirst = <T extends { id: string }>(a: T[]) => [...a].sort((x, y) => Number(owns(y.id)) - Number(owns(x.id)));
     section('DINOSAURS', mineFirst(dinos).map(d => ({ id: d.id, key: `card_${d.id}`, open: true,
       label: d.name.replace('T. ', '').slice(0, 3).toUpperCase(), detail: `${d.name} - ${d.element} - HP ${d.hp}`.toUpperCase() })));
-    section('MOVES', mineFirst(cards).map(c => ({ id: c.id, key: art(c.name), label: c.name.toUpperCase().replace(' ', '\n'),
+    section('MOVES', mineFirst(cards).map(c => ({ id: c.id, key: art(c.name), label: (c.short ?? c.name).toUpperCase(),
       detail: `${c.name} - ${TYPE[c.sign]} - ${effect(c)}`.toUpperCase() })));
     this.max = Math.max(0, top - (h - 52));
     this.scrollTo(this.scroll);
@@ -95,10 +97,16 @@ export class CardsScene extends Phaser.Scene {
   }
   private drawDino(mid: number) {
     const d = dinos.find(x => x.id === this.open)!, g = gear(d.id), f = fighter(d, g.points);
+    const { width: w, height: h } = this.scale.gameSize;
+    if (this.textures.exists('bg_card_detail')) this.add.image(mid, h / 2, 'bg_card_detail').setDisplaySize(w, h);
+    else this.add.rectangle(mid, h / 2, w, h, 0x14343b);
+    backdrop(this, false);
     text(this, mid, 30, d.name.toUpperCase(), 16, '#ff9a2e');
-    this.add.rectangle(mid - 170, 134, 92, 128, 0x7a2f8f).setStrokeStyle(3, 0xf7c35f);
-    if (this.textures.exists(`card_${d.id}`)) this.add.image(mid - 170, 134, `card_${d.id}`).setDisplaySize(92, 128);
-    else text(this, mid - 170, 134, `${d.element.toUpperCase()}\n\nHP ${f.maxHp}`);
+    if (this.textures.exists(d.id)) {
+      const art = this.add.image(mid - 170, 128, d.id);
+      art.setScale(Math.min(128 / art.width, 160 / art.height));
+    } else text(this, mid - 170, 128, 'FULL BODY\nART');
+    text(this, mid - 170, 222, `${d.element.toUpperCase()}\nHP ${f.maxHp}`);
     text(this, mid + 50, 58, `STAT POINTS: ${3 - spent(g.points)}`);
     (['rock', 'paper', 'scissors', 'hp'] as const).forEach((k, i) => this.button(mid + (i % 2 ? 120 : -20), i < 2 ? 84 : 118, 130, 28,
       k === 'hp' ? `HP ${f.maxHp} +` : `${TYPE[k]} ${f.power[k]} +`,
@@ -107,7 +115,7 @@ export class CardsScene extends Phaser.Scene {
     text(this, mid + 50, 180, this.note || 'TAP A MOVE TO SWAP');
     SIGNS.forEach((s, i) => {
       const options = cards.filter(c => c.sign === s && owns(c.id)), cur = cards.find(c => c.id === g.moves[i])!;
-      this.button(mid - 50 + i * 100, 218, 94, 40, `${cur.name.toUpperCase()}\n${effect(cur)}`, () => {
+      this.button(mid - 50 + i * 100, 218, 94, 40, `${(cur.short ?? cur.name).toUpperCase()}\n${effect(cur)}`, () => {
         if (options.length < 2) { this.note = `NO OTHER ${TYPE[s]} CARDS YET`; return; }
         this.note = '';
         const next = options[(options.indexOf(cur) + 1) % options.length];
