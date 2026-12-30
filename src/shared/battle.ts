@@ -1,6 +1,6 @@
 export type Sign = 'rock' | 'paper' | 'scissors';
 export type Effect = { name: string; bonus?: number; heal?: number; energy?: number; drain?: boolean };
-export type Card = Effect & { id: string; sign: Sign };
+export type Card = Effect & { id: string; sign: Sign; starter?: boolean };
 export type Dino = { id: string; name: string; element: string; hp: number; enemy?: boolean; power: Record<Sign, number>; special: Effect };
 export type Points = Record<Sign | 'hp', number>;
 export type Fighter = { dino: Dino; hp: number; maxHp: number; power: Record<Sign, number>; energy: number };

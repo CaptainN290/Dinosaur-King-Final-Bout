@@ -1,27 +1,24 @@
 import Phaser from 'phaser';
-import dinoData from '../../../data/dinosaurs.json';
-import cardData from '../../../data/cards.json';
 import { SIGNS, fighter, playTurn, aiPick, noPoints, spent, type Dino, type Card, type Fighter, type Sign } from '../../shared/battle';
-import { loadSave, call, type Save } from '../api';
+import { dinos, cards } from '../data';
 import { load, store, gear, owns, effect } from '../progress';
 import { onAction } from '../input/actions';
 import { backdrop, text } from '../ui';
 
-const dinos = dinoData as Dino[], cards = cardData as Card[];
 type Story = { foe: string; rival: string; hp?: number; part: number };
 const moveName = (s: Sign) => cards.find(c => c.sign === s)!.name.toUpperCase();
 
 export class BattleScene extends Phaser.Scene {
-  private dino = 'chomp'; private rival = 'tyrannosaurus'; private points = noPoints();
+  private dino = 'daspletosaurus'; private rival = 'tyrannosaurus'; private points = noPoints();
   private you?: Fighter; private foe?: Fighter; private armed = false; private log = '';
-  private save: Save | null = null; private acts: (() => void)[] = []; private focus = -1;
+  private acts: (() => void)[] = []; private focus = -1;
   constructor() { super('battle'); }
   preload() { dinos.forEach(d => this.load.image(d.id, `assets/${d.id}.png`)); this.load.image('card_holder', 'assets/card_holder.png'); [...dinos.map(d => d.id), ...cards.map(c => c.name.toLowerCase().replace(' ', '_'))].forEach(k => this.load.image(`card_${k}`, `assets/card_${k}.png`)); }
   private story?: Story;
   init(d: { story?: Story }) {
     this.story = d.story; this.you = undefined; this.focus = -1;
     if (d.story) { this.dino = 'daspletosaurus'; this.rival = d.story.foe; }
-    else if (!this.owned().includes(this.dino)) this.dino = 'chomp';
+    else if (!this.owned().includes(this.dino)) this.dino = 'daspletosaurus';
   }
   private owned() { return dinos.map(d => d.id).filter(owns); }
   private cycle(y: number, list: string[], cur: string, set: (id: string) => void) {
@@ -45,12 +42,7 @@ export class BattleScene extends Phaser.Scene {
     this.scale.on('resize', this.draw, this);
     this.events.once('shutdown', () => { off(); this.scale.off('resize', this.draw, this); });
     this.draw();
-    this.refresh();
-  }
-  private async refresh() {
-    this.save = await loadSave();
-    if (this.save && !this.you && !this.story && this.owned().includes(this.save.dino)) { this.dino = this.save.dino; }
-    this.draw();
+    
   }
   private button(x: number, y: number, w: number, h: number, label: string, act: () => void, color = 0x3a0a12) {
     const i = this.acts.push(act) - 1;
@@ -69,7 +61,7 @@ export class BattleScene extends Phaser.Scene {
     else this.drawSetup(w / 2);
   }
   private drawSetup(mid: number) {
-    text(this, mid, 28, 'YOUR DINOSAUR', 8, '#ff9a2e');
+    text(this, mid, 28, `YOUR DINOSAUR - ${load().wins}W ${load().losses}L`, 8, '#ff9a2e');
     this.cycle(52, this.story ? [this.dino] : this.owned(), this.dino, v => { this.dino = v; });
     text(this, mid, 82, this.story ? this.story.rival.toUpperCase() : 'RIVAL', 8, '#ff9a2e');
     this.cycle(106, this.story ? [this.rival] : dinos.filter(d => d.enemy).map(d => d.id), this.rival, v => { this.rival = v; });
@@ -81,7 +73,6 @@ export class BattleScene extends Phaser.Scene {
   private start() {
     this.points = gear(this.dino).points;
     const p = load(); p.seen = [...new Set([...p.seen, this.rival])]; store(p);
-    if (this.save) call('PUT', '/api/save', { dino: this.dino, points: this.points }).catch(() => {});
     this.you = fighter(dinos.find(d => d.id === this.dino)!, this.points);
     this.foe = fighter(dinos.find(d => d.id === this.rival)!);
     if (this.story?.hp) this.foe.hp = this.foe.maxHp = this.story.hp;
@@ -90,7 +81,7 @@ export class BattleScene extends Phaser.Scene {
   private card(x: number, y: number, f: Fighter, color: number) {
     this.add.rectangle(x, y, 62, 86, color).setStrokeStyle(3, 0xf7c35f);
     if (this.textures.exists(f.dino.id)) this.add.image(x, y - 8, f.dino.id).setDisplaySize(54, 54);
-    else { this.add.rectangle(x, y - 8, 54, 54, 0x23050a); text(this, x, y - 8, f.dino.name.slice(0, 3).toUpperCase(), 16); }
+    else { this.add.rectangle(x, y - 8, 54, 54, 0x23050a); text(this, x, y - 8, f.dino.name.replace('T. ', '').slice(0, 3).toUpperCase(), 16); }
     text(this, x, y + 33, f.dino.element.slice(0, 5).toUpperCase());
     if (this.textures.exists(`card_${f.dino.id}`)) this.add.image(x, y, `card_${f.dino.id}`).setDisplaySize(62, 86);
   }
@@ -107,7 +98,7 @@ export class BattleScene extends Phaser.Scene {
     for (const y of [62, 172]) for (const dx of y < 100 ? [-84, 0, 84] : [-84, 0]) this.add.rectangle(mid + dx, y, 76, 90).setStrokeStyle(1, 0xf07d18, 0.5);
     this.card(mid, 62, foe, 0x7a2f8f);
     this.card(mid, 172, you, 0xb5651d);
-    this.status(24, foe);
+    this.status(22, foe);
     this.status(166, you);
     for (let i = 0; i < 3; i++) {
       this.add.rectangle(w - 108 + i * 36, 46, 30, 42, 0x6b1020).setStrokeStyle(2, 0xf07d18);
@@ -122,7 +113,7 @@ export class BattleScene extends Phaser.Scene {
       const s = this.story;
       if (s && you.hp) this.button(mid, h / 2 + 20, 180, 28, 'CONTINUE', () => { this.you = undefined; this.scene.start('story', { won: s.part }); });
       else {
-      this.button(mid - 72, h / 2 + 20, 128, 28, 'AGAIN', () => { this.you = undefined; this.focus = -1; this.refresh(); });
+      this.button(mid - 72, h / 2 + 20, 128, 28, 'AGAIN', () => { this.you = undefined; this.focus = -1;  });
       this.button(mid + 72, h / 2 + 20, 128, 28, 'MENU', () => this.leave());
       }
       return;
@@ -143,7 +134,7 @@ export class BattleScene extends Phaser.Scene {
       const s = c.sign, x = x0 + (i - 1) * 58, y = 196, key = `card_${c.name.toLowerCase().replace(' ', '_')}`;
       this.add.rectangle(x, y, 58, 79, 0x101820);
       this.button(x, y, 54, 75, '', () => this.turn(s), colors[s]);
-      text(this, x, y - 27, c.name.toUpperCase().replace(' ', '\n'));
+      text(this, x, y - 27, c.name.toUpperCase().replace(' II', '+'));
       text(this, x, y - 8, String(you.power[s]), 16);
       text(this, x, y + 9, effect(c));
       text(this, x, y + 26, `BEATS\n${moveName(beats[s])}`);
@@ -188,7 +179,7 @@ export class BattleScene extends Phaser.Scene {
       const face = art ? this.add.image(0, 0, `card_${id}`).setDisplaySize(cw, ch) : this.add.rectangle(0, 0, cw, ch, 0x3d3d3d);
       const c = this.add.container(from.x, from.y, [face]).setScale(from.k / to.k);
       if (!o) c.add(this.add.rectangle(0, 0, cw + 4, ch + 4).setStrokeStyle(3, 0xff9a2e));
-      if (!art) c.add(text(this, 0, 0, o ? d.name.slice(0, 3).toUpperCase()
+      if (!art) c.add(text(this, 0, 0, o ? d.name.replace('T. ', '').slice(0, 3).toUpperCase()
         : `${d.name.toUpperCase().replace('SAURUS', '-\nSAURUS')}\n\nHP ${fighter(d, gear(d.id).points).maxHp}\n${d.element.toUpperCase()}`, o ? 16 : 8));
       face.setInteractive({ useHandCursor: true }).on('pointerup', () => {
         if (o) { this.sel = i; this.spin = o; } else this.send(id);
@@ -204,10 +195,10 @@ export class BattleScene extends Phaser.Scene {
   }
   private turn(sign: Sign) {
     const you = this.you!, foe = this.foe!;
-    this.log = playTurn(you, foe, { sign, special: this.armed }, aiPick(foe), this.mine(), cards.slice(0, 3));
+    this.log = playTurn(you, foe, { sign, special: this.armed }, aiPick(foe), this.mine(), cards.filter(c => c.starter));
     this.cameras.main.shake(150, 0.008);
     this.armed = false;
     if (!you.hp) this.fallen.push(you.dino.id);
-    if ((!foe.hp || (!you.hp && !this.bench().length)) && this.save) call('POST', '/api/result', { won: you.hp > 0 }).catch(() => {});
+    if (!foe.hp || (!you.hp && !this.bench().length)) { const p = load(); if (you.hp > 0) p.wins++; else p.losses++; store(p); }
   }
 }

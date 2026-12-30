@@ -1,0 +1,16 @@
+{
+ "id": "chomp",
+ "name": "Chomp",
+ "element": "lightning",
+ "hp": 22,
+ "power": {
+  "rock": 5,
+  "paper": 3,
+  "scissors": 3
+ },
+ "special": {
+  "name": "Horn Storm",
+  "bonus": 4,
+  "drain": true
+ }
+}

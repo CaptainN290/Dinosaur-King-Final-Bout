@@ -1,0 +1,16 @@
+{
+ "id": "saichania",
+ "name": "Saichania",
+ "enemy": true,
+ "element": "earth",
+ "hp": 24,
+ "power": {
+  "rock": 5,
+  "paper": 3,
+  "scissors": 3
+ },
+ "special": {
+  "name": "Stone Press",
+  "bonus": 4
+ }
+}

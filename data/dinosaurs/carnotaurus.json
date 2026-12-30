@@ -1,0 +1,15 @@
+{
+ "id": "ace",
+ "name": "Ace",
+ "element": "wind",
+ "hp": 18,
+ "power": {
+  "rock": 3,
+  "paper": 3,
+  "scissors": 6
+ },
+ "special": {
+  "name": "Gale Pounce",
+  "bonus": 5
+ }
+}

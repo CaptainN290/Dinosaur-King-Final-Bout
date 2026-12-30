@@ -1,0 +1,15 @@
+{
+ "id": "daspletosaurus",
+ "name": "Daspletosaurus",
+ "element": "fire",
+ "hp": 21,
+ "power": {
+  "rock": 5,
+  "paper": 3,
+  "scissors": 4
+ },
+ "special": {
+  "name": "Flame Rush",
+  "bonus": 5
+ }
+}

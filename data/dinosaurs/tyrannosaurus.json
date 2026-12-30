@@ -1,0 +1,16 @@
+{
+ "id": "tyrannosaurus",
+ "name": "T. rex",
+ "enemy": true,
+ "element": "fire",
+ "hp": 22,
+ "power": {
+  "rock": 5,
+  "paper": 3,
+  "scissors": 4
+ },
+ "special": {
+  "name": "Cinder Roar",
+  "bonus": 5
+ }
+}

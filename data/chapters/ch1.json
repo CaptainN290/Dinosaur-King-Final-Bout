@@ -10,7 +10,7 @@
 ["Max","No Chomp, no problem... okay, big problem. Here, take my Dino Holder!"],
 ["{name}","I've never done this!"],
 ["Max","You'll figure it out. Go!"]],
-"battle":{"foe":"saichania","rival":"Echelon Agent"},
+"battle":{"foe":"saichania","rival":"Echelon Agent","hp":19},
 "after":[["Max","Ha! First battle! Did you SEE that?"],["Zoe","Max. The digger. His leg."],["Max","...Yeah. Sorry. Is he okay?"],["Dr. Taylor","He will be. Not this month."],["Zoe","{name}, you checked the ground before you moved. Good. Somebody here has to."]],"unlock":["saichania","daspletosaurus","crush2"]},
 {"name":"Reunion","place":"Dig Camp, Night","art":"ch1_reunion","lines":[
 ["Rex","Your dad still can't work a tent zipper, huh?"],

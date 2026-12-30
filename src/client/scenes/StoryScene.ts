@@ -2,13 +2,13 @@
 import Phaser from 'phaser';
 import { onAction, type Action } from '../input/actions';
 import { backdrop, text } from '../ui';
+import { chapters as story } from '../data';
 import { load, store } from '../progress';
 
 type Line = [string, string];
 type Part = { name: string; place: string; art?: string; lines: Line[]; battle?: { foe: string; rival: string; hp?: number }; after?: Line[]; unlock?: string[] };
 // Add a chapter by adding a JSON file in data/chapters.
-const files = import.meta.glob('../../../data/chapters/*.json', { eager: true, import: 'default' });
-const chapters = Object.keys(files).sort().map(k => files[k] as { title: string; parts: Part[] });
+const chapters = story as { title: string; parts: Part[] }[];
 const parts = chapters.flatMap(c => c.parts);
 
 const slug = (who: string) => who === '{name}' ? 'player' : who === '???' ? 'unknown'

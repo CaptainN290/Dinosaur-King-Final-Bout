@@ -1,0 +1,16 @@
+{
+ "id": "paris",
+ "name": "Paris",
+ "element": "grass",
+ "hp": 20,
+ "power": {
+  "rock": 3,
+  "paper": 5,
+  "scissors": 3
+ },
+ "special": {
+  "name": "Grove Song",
+  "bonus": 2,
+  "heal": 5
+ }
+}

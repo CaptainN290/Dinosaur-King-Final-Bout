@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import dinos from '../data/dinosaurs.json' with { type: 'json' };
-import cards from '../data/cards.json' with { type: 'json' };
 import { fighter, playTurn, aiPick, validPoints, noPoints, type Dino, type Card, type Sign } from '../src/shared/battle.js';
-
+import { readdirSync, readFileSync } from 'node:fs';
+const all = (d: string) => readdirSync(`data/${d}`).map(x => JSON.parse(readFileSync(`data/${d}/${x}`, 'utf8')));
+const dinos = all('dinosaurs'), cards = all('cards').sort((a, b) => Number(!!b.starter) - Number(!!a.starter));
 const f = (id: string) => fighter((dinos as Dino[]).find(d => d.id === id)!);
 const pick = (sign: Sign, special = false) => ({ sign, special });
 const turn = (a: ReturnType<typeof f>, b: ReturnType<typeof f>, x: Sign, y: Sign, s = false) => playTurn(a, b, pick(x, s), pick(y), cards as Card[]);
@@ -27,6 +27,6 @@ test('special: win uses it, loss empties it, tie keeps it', () => {
 });
 test('stat points and AI', () => {
   assert.equal(validPoints({ ...noPoints(), rock: 4 }), false);
-  assert.equal(fighter((dinos as Dino[])[0], { rock: 1, paper: 0, scissors: 0, hp: 2 }).maxHp, 26);
+  assert.equal(fighter(f('chomp').dino, { rock: 1, paper: 0, scissors: 0, hp: 2 }).maxHp, 26);
   assert.equal(aiPick(f('ace'), () => 0.99).sign, 'scissors');
 });

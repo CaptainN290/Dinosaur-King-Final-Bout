@@ -2,6 +2,7 @@ import '@fontsource/press-start-2p';
 import { MenuScene } from './scenes/MenuScene';
 import { StoryScene } from './scenes/StoryScene';
 import { CardsScene } from './scenes/CardsScene';
+import { sync } from './progress';
 import Phaser from 'phaser';
 import { TitleScene } from './scenes/TitleScene';
 import { BattleScene } from './scenes/BattleScene';
@@ -13,6 +14,7 @@ function size() {
   return w > h ? { width: Math.max(480, Math.round(270 * w / h)), height: 270 } : { width: 270, height: Math.round(270 * h / w) };
 }
 await document.fonts.load('8px "Press Start 2P"').catch(() => {});
+await sync();
 const game = new Phaser.Game({
   type: Phaser.AUTO, parent: 'game', pixelArt: true, scene: [TitleScene, MenuScene, StoryScene, CardsScene, BattleScene],
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, ...size() },

@@ -1,0 +1,17 @@
+{
+ "id": "spinosaurus",
+ "name": "Spinosaurus",
+ "enemy": true,
+ "element": "water",
+ "hp": 20,
+ "power": {
+  "rock": 3,
+  "paper": 5,
+  "scissors": 4
+ },
+ "special": {
+  "name": "Riptide Bite",
+  "bonus": 3,
+  "heal": 3
+ }
+}

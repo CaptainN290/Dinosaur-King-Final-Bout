@@ -1,51 +1,38 @@
-import express, { type Request } from 'express';
+import express from 'express';
 import { rateLimit } from 'express-rate-limit';
 import path from 'node:path';
-import { createHash, randomBytes } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { pool } from './db.js';
-import { validPoints } from '../shared/battle.js';
+import { SIGNS, validPoints } from '../shared/battle.js';
 
-const load = (f: string) => JSON.parse(readFileSync(`data/${f}.json`, 'utf8')) as { id: string; enemy?: boolean }[];
-const playable = load('dinosaurs').map(d => d.id);
-const starters = load('cards').slice(0, 3).map(c => c.id);
-const hash = (code: string) => createHash('sha256').update(code).digest('hex');
-async function find(req: Request) {
-  const code = req.get('authorization')?.replace('Bearer ', '') ?? '';
-  return (await pool!.query('select id, dino, points, wins, losses from saves where code_hash=$1', [hash(code)])).rows[0];
+const load = (dir: string) => readdirSync(`data/${dir}`).map(f => JSON.parse(readFileSync(`data/${dir}/${f}`, 'utf8')) as { id: string; sign?: string });
+const dinos = load('dinosaurs'), cards = load('cards');
+const ids = new Set([...dinos, ...cards].map(x => x.id));
+const count = (n: unknown) => Number.isSafeInteger(n) && (n as number) >= 0;
+const known = (a: unknown) => Array.isArray(a) && a.length <= ids.size && a.every(i => ids.has(i));
+export function validProgress(p: any): boolean {
+  return !!p && typeof p.name === 'string' && p.name.length <= 12 && [p.done, p.wins, p.losses, p.at].every(count)
+    && known(p.unlocked) && known(p.seen) && !!p.gear && typeof p.gear === 'object'
+    && Object.entries<any>(p.gear).every(([id, g]) => dinos.some(d => d.id === id) && validPoints(g?.points)
+      && Array.isArray(g.moves) && g.moves.length === 3 && g.moves.every((m: string, i: number) => cards.some(c => c.id === m && c.sign === SIGNS[i])));
 }
 
 export const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
 app.get('/api/health', (_req, res) => { res.json({ ok: true }); });
-app.use('/api', rateLimit({ windowMs: 60_000, limit: 60 }), express.json({ limit: '2kb' }), (_req, res, next) => {
+app.use('/api', rateLimit({ windowMs: 60_000, limit: 120 }), express.json({ limit: '16kb' }), (_req, res, next) => {
   if (pool) next(); else res.sendStatus(503);
 });
-app.post('/api/save', rateLimit({ windowMs: 3_600_000, limit: 20 }), async (_req, res) => {
-  const code = randomBytes(18).toString('base64url');
-  await pool!.query('with s as (insert into saves (code_hash) values ($1) returning id) insert into save_cards select s.id, unnest($2::text[]) from s', [hash(code), starters]);
-  res.json({ code });
-});
-app.get('/api/save', async (req, res) => {
-  const s = await find(req);
-  if (!s) { res.sendStatus(401); return; }
-  const cards = (await pool!.query('select card_id from save_cards where save_id=$1', [s.id])).rows.map(r => r.card_id);
-  res.json({ dino: s.dino, points: s.points, wins: s.wins, losses: s.losses, cards });
+app.get('/api/save', async (_req, res) => {
+  res.set('cache-control', 'no-store').json({ data: (await pool!.query('select data from progress')).rows[0]?.data ?? null });
 });
 app.put('/api/save', async (req, res) => {
-  const s = await find(req), { dino, points } = req.body ?? {};
-  if (!s) { res.sendStatus(401); return; }
-  if (!playable.includes(dino) || !validPoints(points)) { res.sendStatus(400); return; }
-  const { rock, paper, scissors, hp } = points;
-  await pool!.query('update saves set dino=$1, points=$2 where id=$3', [dino, { rock, paper, scissors, hp }, s.id]);
-  res.sendStatus(204);
-});
-app.post('/api/result', async (req, res) => {
-  const s = await find(req), won = req.body?.won;
-  if (!s) { res.sendStatus(401); return; }
-  if (typeof won !== 'boolean') { res.sendStatus(400); return; }
-  await pool!.query('update saves set wins=wins+$1, losses=losses+$2 where id=$3', [+won, +!won, s.id]);
+  if (!validProgress(req.body)) { res.sendStatus(400); return; }
+  const { name, done, unlocked, seen, gear, wins, losses, at } = req.body;
+  // An older copy never overwrites a newer one.
+  await pool!.query(`insert into progress (data) values ($1) on conflict (id) do update set data = excluded.data, updated_at = now()
+    where (progress.data->>'at')::bigint <= (excluded.data->>'at')::bigint`, [{ name, done, unlocked, seen, gear, wins, losses, at }]);
   res.sendStatus(204);
 });
 app.use(express.static(path.resolve('dist/client')));

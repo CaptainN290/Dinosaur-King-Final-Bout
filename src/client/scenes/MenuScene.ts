@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { owns } from '../progress';
 import { onAction } from '../input/actions';
 import { backdrop, text } from '../ui';
 
@@ -23,7 +24,8 @@ export class MenuScene extends Phaser.Scene {
   private choose(i: number) {
     this.focus = i;
     const [label, scene] = MODES[i];
-    if (scene) this.scene.start(scene);
+    if (scene === 'battle' && !owns('daspletosaurus')) { this.note = 'FINISH THE PROLOGUE FIRST'; this.draw(); }
+    else if (scene) this.scene.start(scene);
     else { this.note = `${label} IS COMING SOON`; this.draw(); }
   }
   private draw() {
