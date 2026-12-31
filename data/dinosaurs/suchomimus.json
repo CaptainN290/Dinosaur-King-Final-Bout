@@ -1,0 +1,16 @@
+{
+ "id": "suchomimus",
+ "name": "Suchomimus",
+ "enemy": true,
+ "element": "water",
+ "hp": 21,
+ "power": {
+  "rock": 3,
+  "paper": 4,
+  "scissors": 5
+ },
+ "special": {
+  "name": "Shockwave",
+  "bonus": 4
+ }
+}

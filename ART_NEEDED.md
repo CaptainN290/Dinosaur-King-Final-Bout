@@ -50,3 +50,18 @@ PNG files go in `public/assets/`.
 | bg_title.png | 480x270 | Title screen background |
 | dr_reese.png | 128x192 | Dr. Reese for the tutorial, own original artwork |
 | carcharodontosaurus.png | 384x384 | Full body dinosaur, side view, transparent, own original artwork |
+| favicon.ico | 48x48 | Browser tab icon; goes in public/, not assets |
+| embed.png | 1200x630 | Picture shown when your link is shared |
+| styracosaurus.png | 384x384 | Full body dinosaur, side view, transparent, own original artwork |
+| torosaurus.png | 384x384 | Full body dinosaur, side view, transparent, own original artwork |
+| suchomimus.png | 384x384 | Full body dinosaur, side view, transparent, own original artwork |
+| maiasaura.png | 384x384 | Full body dinosaur, side view, transparent, own original artwork |
+| ankylosaurus.png | 384x384 | Full body dinosaur, side view, transparent, own original artwork |
+| bg_lab2.png | 480x270 | Chapter 2 episode background: lab2 |
+| bg_plant.png | 480x270 | Chapter 2 episode background: plant |
+| bg_dock.png | 480x270 | Chapter 2 episode background: dock |
+| bg_bench.png | 480x270 | Chapter 2 episode background: bench |
+| bg_signal.png | 480x270 | Chapter 2 episode background: signal |
+| bg_hub.png | 480x270 | Chapter 2 episode background: hub |
+| bg_quiet.png | 480x270 | Chapter 2 episode background: quiet |
+| icon_echelon_operative.png | 64x64 | Speaker icon, own original artwork |

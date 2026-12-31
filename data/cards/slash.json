@@ -1,7 +1,8 @@
 {
  "id": "spark",
- "name": "Ram",
+ "name": "Neck Crusher",
  "sign": "scissors",
  "energy": 1,
- "starter": true
+ "starter": true,
+ "short": "Neck\nCrusher"
 }

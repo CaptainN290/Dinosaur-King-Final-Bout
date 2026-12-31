@@ -5,13 +5,14 @@ import { backdrop, text } from '../ui';
 
 const KEYS = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'DEL', 'OK'];
 // scene to show underneath, highlight box (x from screen width), Dr. Reese's line.
+const edge = (w: number) => Math.max(0, (w - 500) / 2);
 const STEPS: [string, (w: number) => number[], string][] = [
   ['menu', w => [w / 2 - 168, 135, 102, 102], "Story first. That's where your partner is waiting, and every win there earns you something."],
   ['menu', w => [w / 2 - 56, 135, 102, 102], 'Practice is for trying things out. No one gets hurt, so experiment.'],
   ['menu', w => [w / 2 + 56, 135, 102, 102], 'Cards holds everything you have met. Tap your own dinosaur to spend stat points and swap moves.'],
-  ['battle', w => [w - 106, 204, 206, 112], 'These are your moves. The small square shows which colour each one beats. Tap one to play it.'],
-  ['battle', () => [66, 188, 132, 66], "Watch this. At zero HP your dinosaur is out, so don't let it get that far."],
-  ['battle', w => [w - 44, 110, 80, 88], 'Losing or tying builds energy. At three, tap your special to arm it, then pick a move.'],
+  ['battle', w => [w - edge(w) - 106, 204, 206, 112], 'These are your moves. The small square shows which colour each one beats. Tap one to play it.'],
+  ['battle', w => [66 + edge(w), 188, 132, 66], "Watch this. At zero HP your dinosaur is out, so don't let it get that far."],
+  ['battle', w => [w - edge(w) - 44, 110, 80, 88], 'Losing or tying builds energy. At three, tap your special to arm it, then pick a move.'],
   ['battle', w => [w / 2, 172, 70, 94], "That's your partner, {name}. Look after each other out there."],
 ];
 
@@ -88,6 +89,6 @@ export class TutorialScene extends Phaser.Scene {
     this.reese(w / 2 - 192, top);
     text(this, w / 2 + 34, top, line.replace('{name}', load().name)).setWordWrapWidth(360);
     this.add.zone(w / 2, h / 2, w, h).setInteractive().on('pointerup', () => this.next());
-    text(this, 34, top > 150 ? 24 : h - 24, 'SKIP').setInteractive().on('pointerup', () => this.finish());
+    text(this, 34 + edge(w), top > 150 ? 24 : h - 24, 'SKIP').setInteractive().on('pointerup', () => this.finish());
   }
 }

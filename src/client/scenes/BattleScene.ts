@@ -16,7 +16,7 @@ export class BattleScene extends Phaser.Scene {
   constructor() { super('battle'); }
   preload() { dinos.forEach(d => this.load.image(d.id, `assets/${d.id}.png`)); this.load.image('card_holder', 'assets/card_holder.png'); fields.forEach(f => this.load.image(`bg_${f.id}`, `assets/bg_${f.id}.png`)); [...dinos.map(d => d.id), ...cards.map(c => c.name.toLowerCase().replace(/ /g, '_'))].forEach(k => this.load.image(`card_${k}`, `assets/card_${k}.png`)); }
   private story?: Story; private field = 'excavation'; private deal = false; private sprites: Phaser.GameObjects.Container[] = [];
-  private fx?: { you: number; foe: number }; private slash = false; private demo = false;
+  private fx?: { you: number; foe: number }; private slash = false; private edge = 0; private demo = false;
   init(d: { story?: Story; demo?: boolean }) {
     this.demo = !!d.demo;
     this.story = d.story; this.you = undefined; this.focus = -1;
@@ -96,14 +96,14 @@ export class BattleScene extends Phaser.Scene {
     if (this.textures.exists(`card_${f.dino.id}`)) this.add.image(x, y, `card_${f.dino.id}`).setDisplaySize(62, 86);
   }
   private status(y: number, f: Fighter) {
-    text(this, 66, y, f.dino.name.length > 15 ? f.dino.name.replace('saurus', '.') : f.dino.name);
-    this.add.rectangle(16, y + 14, 100, 8, 0x23050a).setOrigin(0, 0.5);
-    this.add.rectangle(16, y + 14, (100 * f.hp) / f.maxHp, 8, 0x5fd13a).setOrigin(0, 0.5);
-    text(this, 66, y + 28, `HP ${f.hp}/${f.maxHp}`);
-    [0, 1, 2].forEach(i => this.add.rectangle(46 + i * 20, y + 42, 14, 8, i < f.energy ? 0xffd23f : 0x23050a).setStrokeStyle(1, 0xf07d18));
+    text(this, 66 + this.edge, y, f.dino.name.length > 15 ? f.dino.name.replace('saurus', '.') : f.dino.name);
+    this.add.rectangle(16 + this.edge, y + 14, 100, 8, 0x23050a).setOrigin(0, 0.5);
+    this.add.rectangle(16 + this.edge, y + 14, (100 * f.hp) / f.maxHp, 8, 0x5fd13a).setOrigin(0, 0.5);
+    text(this, 66 + this.edge, y + 28, `HP ${f.hp}/${f.maxHp}`);
+    [0, 1, 2].forEach(i => this.add.rectangle(46 + this.edge + i * 20, y + 42, 14, 8, i < f.energy ? 0xffd23f : 0x23050a).setStrokeStyle(1, 0xf07d18));
   }
   private drawFight(you: Fighter, foe: Fighter, w: number, h: number) {
-    const mid = w / 2;
+    const mid = w / 2, edge = this.edge = Math.max(0, (w - 500) / 2), R = w - edge; // clear of notches
     scenery(this, fields.find(f => f.id === this.field)!, w, h);
     // Duel mat: card zones facing each other.
     for (const y of [62, 172]) for (const dx of y < 100 ? [-84, 0, 84] : [-84, 0]) this.add.rectangle(mid + dx, y, 76, 90).setStrokeStyle(1, 0xf07d18, 0.5);
@@ -111,8 +111,8 @@ export class BattleScene extends Phaser.Scene {
     this.status(22, foe);
     this.status(166, you);
     for (let i = 0; i < 3; i++) {
-      this.add.rectangle(w - 108 + i * 36, 46, 30, 42, 0x6b1020).setStrokeStyle(2, 0xf07d18);
-      text(this, w - 108 + i * 36, 46, '?');
+      this.add.rectangle(R - 108 + i * 36, 46, 30, 42, 0x6b1020).setStrokeStyle(2, 0xf07d18);
+      text(this, R - 108 + i * 36, 46, '?');
     }
     this.add.rectangle(mid, 118, 256, 24, 0x23050a, 0.9);
     text(this, mid, 118, this.log).setWordWrapWidth(250);
@@ -131,9 +131,9 @@ export class BattleScene extends Phaser.Scene {
     // Your hand sits inside the holder, which stays visible around the cards.
     const beats: Record<Sign, Sign> = { rock: 'scissors', paper: 'rock', scissors: 'paper' };
     const colors = { rock: 0x9b2d20, paper: 0x1f5f99, scissors: 0x2f7a35 };
-    this.special(44, foe);
-    this.special(w - 44, you, you.energy >= 3 ? () => { this.armed = !this.armed; } : undefined);
-    const x0 = w - 106;
+    this.special(44 + edge, foe);
+    this.special(R - 44, you, you.energy >= 3 ? () => { this.armed = !this.armed; } : undefined);
+    const x0 = R - 106;
     if (this.textures.exists('card_holder')) this.add.image(x0, 204, 'card_holder').setDisplaySize(200, 106);
     else {
       this.add.rectangle(x0, 204, 200, 106, 0x2b3a42).setStrokeStyle(4, 0x9fb3bd);

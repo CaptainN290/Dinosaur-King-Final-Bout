@@ -1,0 +1,16 @@
+{
+ "id": "styracosaurus",
+ "name": "Styracosaurus",
+ "enemy": true,
+ "element": "lightning",
+ "hp": 22,
+ "power": {
+  "rock": 4,
+  "paper": 3,
+  "scissors": 5
+ },
+ "special": {
+  "name": "Lightning Spear",
+  "bonus": 4
+ }
+}

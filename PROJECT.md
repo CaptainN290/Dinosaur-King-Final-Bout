@@ -43,3 +43,4 @@ Set years after the anime; Rex's departure stays canon and his return is tempora
 - Each episode has its own background and battlefield (data/battlefields/, +1 damage to one element).
 - Studio logo, then title; fades between screens. Music is public/assets/music.mp3.
 - First run: Dr. Reese's tutorial (name entry there). Installable web app, gamepad support, security headers. Tyrannosaurus is held for a later chapter.
+- Super move cards only fit dinosaurs of the same element. Each chapter has its own map screen. The canvas fills the whole screen; keep side controls clear of notches.

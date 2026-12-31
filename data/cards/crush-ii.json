@@ -1,7 +1,8 @@
 {
  "id": "crush2",
- "name": "Spiked Tail Smash",
+ "name": "Lightning Strike",
  "sign": "rock",
- "drain": true,
- "short": "Spiked\nSmash"
+ "short": "Lightn.\nStrike",
+ "element": "lightning",
+ "bonus": 4
 }

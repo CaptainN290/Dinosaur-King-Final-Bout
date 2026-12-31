@@ -94,11 +94,19 @@ export class StoryScene extends Phaser.Scene {
     const done = load().done;
     let start = 0, c = 0;
     while (c < chapters.length - 1 && this.focus >= start + chapters[c].parts.length) start += chapters[c++].parts.length;
-    const list = chapters[c].parts, gap = (w - 80) / Math.max(1, list.length - 1);
+    const list = chapters[c].parts, gap = (w - 80) / Math.max(1, list.length - 1), edge = Math.max(0, (w - 500) / 2);
     const g = this.add.graphics().lineStyle(4, 0xf07d18);
-    text(this, w / 2, 34, chapters[c].title.toUpperCase(), 16, '#ff9a2e');
-    this.add.rectangle(46, 236, 60, 24, 0x3a0a12).setStrokeStyle(2, 0x23050a).setInteractive().on('pointerup', () => this.scene.start('menu'));
-    text(this, 46, 236, 'MENU');
+    const tab = (x: number, label: string, act?: () => void) => {
+      const box = this.add.rectangle(x, 30, 76, 24, act ? 0x3a0a12 : 0x2a1030).setStrokeStyle(2, 0x23050a);
+      if (act) box.setInteractive({ useHandCursor: true }).on('pointerup', act);
+      text(this, x, 30, label);
+    };
+    // Each chapter has its own map screen.
+    text(this, w / 2, 30, `CHAPTER ${c + 1}`, 16, '#ff9a2e');
+    text(this, w / 2, 52, chapters[c].title.toUpperCase());
+    tab(46 + edge, c ? `< CH ${c}` : 'MENU', () => { if (c) { this.focus = start - 1; this.draw(); } else this.scene.start('menu'); });
+    const after = start + list.length;
+    if (c + 1 < chapters.length) tab(w - 46 - edge, done >= after ? `CH ${c + 2} >` : 'LOCKED', done >= after ? () => { this.focus = after; this.draw(); } : undefined);
     list.forEach((p, n) => {
       const i = start + n, x = 40 + n * gap, y = n % 2 ? 165 : 105;
       if (n) g.lineBetween(x - gap, n % 2 ? 105 : 165, x, y);

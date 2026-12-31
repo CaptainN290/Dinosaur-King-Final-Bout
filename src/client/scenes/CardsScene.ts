@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { SIGNS, fighter, spent, noPoints, type Card } from '../../shared/battle';
-import { load, store, gear, owns, effect, type Gear } from '../progress';
+import { load, store, gear, owns, fits, effect, type Gear } from '../progress';
 import { onAction } from '../input/actions';
 import { backdrop, text } from '../ui';
 
@@ -55,7 +55,7 @@ export class CardsScene extends Phaser.Scene {
     const { width: w, height: h } = this.scale.gameSize;
     backdrop(this);
     if (h > w) { text(this, w / 2, h / 2, 'TURN YOUR PHONE\nSIDEWAYS'); return; }
-    if (this.open) { this.drawDino(w / 2); this.button(46, 30, 60, 22, 'BACK', () => this.back()); }
+    if (this.open) { this.drawDino(w / 2); this.button(46 + Math.max(0, (this.scale.width - 500) / 2), 30, 60, 22, 'BACK', () => this.back()); }
     else this.drawList(w, h);
   }
   private scrollTo(v: number) {
@@ -92,7 +92,7 @@ export class CardsScene extends Phaser.Scene {
     [24, h - 24].forEach(y => this.add.rectangle(mid, y, w, 48, 0x6b1020).setInteractive());
     backdrop(this, false);
     text(this, mid, 30, 'CARD CATALOG', 16, '#ff9a2e');
-    this.button(46, 30, 60, 22, 'BACK', () => this.back());
+    this.button(46 + Math.max(0, (this.scale.width - 500) / 2), 30, 60, 22, 'BACK', () => this.back());
     text(this, mid, h - 30, this.info);
   }
   private drawDino(mid: number) {
@@ -114,7 +114,7 @@ export class CardsScene extends Phaser.Scene {
     this.button(mid + 50, 152, 130, 24, 'RESET', () => save(d.id, { ...g, points: noPoints() }));
     text(this, mid + 50, 180, this.note || 'TAP A MOVE TO SWAP');
     SIGNS.forEach((s, i) => {
-      const options = cards.filter(c => c.sign === s && owns(c.id)), cur = cards.find(c => c.id === g.moves[i])!;
+      const options = cards.filter(c => c.sign === s && owns(c.id) && fits(c.id, d.id)), cur = cards.find(c => c.id === g.moves[i])!;
       this.button(mid - 50 + i * 100, 218, 94, 40, `${(cur.short ?? cur.name).toUpperCase()}\n${effect(cur)}`, () => {
         if (options.length < 2) { this.note = `NO OTHER ${TYPE[s]} CARDS YET`; return; }
         this.note = '';

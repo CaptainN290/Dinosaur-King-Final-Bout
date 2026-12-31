@@ -1,7 +1,8 @@
 {
  "id": "mend",
- "name": "Swing",
+ "name": "Dino Swing",
  "sign": "paper",
  "heal": 2,
- "starter": true
+ "starter": true,
+ "short": "Dino\nSwing"
 }

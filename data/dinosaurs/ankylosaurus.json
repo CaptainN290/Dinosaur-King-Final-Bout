@@ -1,0 +1,16 @@
+{
+ "id": "ankylosaurus",
+ "name": "Ankylosaurus",
+ "enemy": true,
+ "element": "earth",
+ "hp": 24,
+ "power": {
+  "rock": 5,
+  "paper": 3,
+  "scissors": 3
+ },
+ "special": {
+  "name": "Mole Attack",
+  "bonus": 4
+ }
+}

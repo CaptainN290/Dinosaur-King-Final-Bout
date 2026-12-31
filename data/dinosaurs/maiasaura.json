@@ -1,0 +1,16 @@
+{
+ "id": "maiasaura",
+ "name": "Maiasaura",
+ "enemy": true,
+ "element": "grass",
+ "hp": 23,
+ "power": {
+  "rock": 3,
+  "paper": 5,
+  "scissors": 3
+ },
+ "special": {
+  "name": "Diving Press",
+  "bonus": 4
+ }
+}

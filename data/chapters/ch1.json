@@ -77,7 +77,7 @@
    "unlock": [
     "saichania",
     "daspletosaurus",
-    "crush2"
+    "sweep2"
    ],
    "field": "excavation"
   },
@@ -225,7 +225,7 @@
    ],
    "unlock": [
     "spinosaurus",
-    "sweep2"
+    "slash2"
    ],
    "field": "quarry"
   },
@@ -347,7 +347,7 @@
    ],
    "unlock": [
     "carcharodontosaurus",
-    "slash2"
+    "crush2"
    ],
    "field": "launch"
   },

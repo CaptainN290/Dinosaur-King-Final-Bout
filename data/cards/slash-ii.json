@@ -1,7 +1,7 @@
 {
  "id": "slash2",
- "name": "Piercing Strike",
+ "name": "Cyclone",
  "sign": "scissors",
  "bonus": 3,
- "short": "Pierce\nStrike"
+ "element": "wind"
 }

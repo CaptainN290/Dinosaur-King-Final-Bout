@@ -1,7 +1,8 @@
 {
  "id": "sweep2",
- "name": "Neck Crusher",
+ "name": "Volcano Burst",
  "sign": "paper",
- "heal": 4,
- "short": "Neck\nCrush"
+ "short": "Volcano\nBurst",
+ "element": "fire",
+ "bonus": 3
 }

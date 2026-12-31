@@ -24,8 +24,16 @@ const game = new Phaser.Game({
   type: Phaser.AUTO, parent: 'game', pixelArt: true, scene: [SplashScene, OptionsScene, TitleScene, MenuScene, StoryScene, CardsScene, BattleScene, TutorialScene],
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, ...size() },
 });
-window.addEventListener('resize', () => {
+// Phones report the old size for a moment after rotating, so measure again a few times.
+function refit() {
+  window.scrollTo(0, 0);
+  game.scale.getParentBounds();
   const s = size();
   if (s.width !== game.scale.width || s.height !== game.scale.height) game.scale.setGameSize(s.width, s.height);
   game.scale.refresh();
-});
+}
+const settle = () => [50, 300, 800].forEach(t => setTimeout(refit, t));
+window.addEventListener('resize', settle);
+window.addEventListener('orientationchange', settle);
+window.visualViewport?.addEventListener('resize', settle);
+document.addEventListener('gesturestart', e => e.preventDefault());

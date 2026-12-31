@@ -42,6 +42,10 @@ app.put('/api/save', async (req, res) => {
     where (progress.data->>'at')::bigint <= (excluded.data->>'at')::bigint`, [{ name, done, unlocked, seen, gear, wins, losses, at, tutorial: tutorial === true }]);
   res.sendStatus(204);
 });
+// Link previews need full addresses, so fill in this host's own.
+app.get(['/', '/index.html'], (_req, res) => {
+  res.type('html').send(readFileSync('dist/client/index.html', 'utf8').replaceAll('__ORIGIN__', process.env.RENDER_EXTERNAL_URL ?? ''));
+});
 app.use(express.static(path.resolve('dist/client')));
 // Never send error details or stack traces to the browser.
 app.use((err: { status?: number }, _req: express.Request, res: express.Response, _next: express.NextFunction) => { res.sendStatus(err.status ?? 500); });
