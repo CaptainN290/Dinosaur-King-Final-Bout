@@ -1,7 +1,7 @@
 import { chapters } from './data';
 import { noPoints, type Points } from '../shared/battle';
 export type Gear = { points: Points; moves: string[] };
-export type Progress = { name: string; done: number; unlocked: string[]; seen: string[]; gear: Record<string, Gear>; wins: number; losses: number; at: number };
+export type Progress = { name: string; done: number; unlocked: string[]; seen: string[]; gear: Record<string, Gear>; wins: number; losses: number; at: number; tutorial?: boolean };
 const KEY = 'dkfb-story';
 function read(): Progress {
   const blank = { name: '', done: 0, unlocked: [], seen: [], gear: {}, wins: 0, losses: 0, at: 0 };
@@ -13,7 +13,7 @@ export function load(): Progress {
   const p = read();
   // Parts finished before a new reward was added still grant it.
   const earned = chapters.flatMap(c => c.parts).slice(0, p.done).flatMap(x => x.unlock ?? []);
-  return { ...p, unlocked: [...new Set([...p.unlocked, ...earned])] };
+  return { ...p, unlocked: [...new Set(earned)] };
 }
 export function store(p: Progress) { p.at = Date.now(); write(p); upload(p); }
 // On start, keep whichever copy is newer: this phone's or the database's.

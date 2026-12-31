@@ -5,6 +5,9 @@ import { CardsScene } from './scenes/CardsScene';
 import { sync } from './progress';
 import './transitions';
 import { SplashScene } from './scenes/SplashScene';
+import './input/gamepad';
+import { OptionsScene } from './scenes/OptionsScene';
+import { TutorialScene } from './scenes/TutorialScene';
 import Phaser from 'phaser';
 import { TitleScene } from './scenes/TitleScene';
 import { BattleScene } from './scenes/BattleScene';
@@ -18,7 +21,7 @@ function size() {
 await document.fonts.load('8px "Press Start 2P"').catch(() => {});
 await sync();
 const game = new Phaser.Game({
-  type: Phaser.AUTO, parent: 'game', pixelArt: true, scene: [SplashScene, TitleScene, MenuScene, StoryScene, CardsScene, BattleScene],
+  type: Phaser.AUTO, parent: 'game', pixelArt: true, scene: [SplashScene, OptionsScene, TitleScene, MenuScene, StoryScene, CardsScene, BattleScene, TutorialScene],
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, ...size() },
 });
 window.addEventListener('resize', () => {

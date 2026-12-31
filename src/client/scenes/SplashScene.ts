@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { onAction } from '../input/actions';
 
 export class SplashScene extends Phaser.Scene {
   constructor() { super('splash'); }
@@ -16,7 +17,10 @@ export class SplashScene extends Phaser.Scene {
       const play = () => this.sound.play('music', { loop: true, volume: 0.6 });
       if (this.sound.locked) this.sound.once('unlocked', play); else play();
     }
+    try { this.sound.mute = localStorage.getItem('dkfb-mute') === '1'; } catch { /* private mode */ }
     const go = () => this.scene.start('title');
+    const off = onAction(go);
+    this.events.once('shutdown', off);
     this.time.delayedCall(2200, go);
     this.input.once('pointerup', go);
   }

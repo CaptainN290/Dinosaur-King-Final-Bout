@@ -12,5 +12,6 @@
  "special": {
   "name": "Magma Blaster",
   "bonus": 5
- }
+ },
+ "later": true
 }

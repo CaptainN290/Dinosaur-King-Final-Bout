@@ -46,3 +46,7 @@ PNG files go in `public/assets/`.
 | bg_dawn.png | 480x270 | Background for the dawn episode and battlefield |
 | daspletosaurus.png | 384x384 | Full body dinosaur, side view, transparent, own original artwork |
 | allosaurus.png | 384x384 | Full body dinosaur, side view, transparent, own original artwork |
+| icon.png | 512x512 | Your square app logo (replaces the placeholder) |
+| bg_title.png | 480x270 | Title screen background |
+| dr_reese.png | 128x192 | Dr. Reese for the tutorial, own original artwork |
+| carcharodontosaurus.png | 384x384 | Full body dinosaur, side view, transparent, own original artwork |

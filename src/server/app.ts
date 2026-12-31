@@ -20,6 +20,13 @@ export function validProgress(p: any): boolean {
 export const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
+app.use((_req, res, next) => {
+  res.set({
+    'content-security-policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+    'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer',
+  });
+  next();
+});
 app.get('/api/health', (_req, res) => { res.json({ ok: true }); });
 app.use('/api', rateLimit({ windowMs: 60_000, limit: 120 }), express.json({ limit: '16kb' }), (_req, res, next) => {
   if (pool) next(); else res.sendStatus(503);
@@ -29,10 +36,12 @@ app.get('/api/save', async (_req, res) => {
 });
 app.put('/api/save', async (req, res) => {
   if (!validProgress(req.body)) { res.sendStatus(400); return; }
-  const { name, done, unlocked, seen, gear, wins, losses, at } = req.body;
+  const { name, done, unlocked, seen, gear, wins, losses, at, tutorial } = req.body;
   // An older copy never overwrites a newer one.
   await pool!.query(`insert into progress (data) values ($1) on conflict (id) do update set data = excluded.data, updated_at = now()
-    where (progress.data->>'at')::bigint <= (excluded.data->>'at')::bigint`, [{ name, done, unlocked, seen, gear, wins, losses, at }]);
+    where (progress.data->>'at')::bigint <= (excluded.data->>'at')::bigint`, [{ name, done, unlocked, seen, gear, wins, losses, at, tutorial: tutorial === true }]);
   res.sendStatus(204);
 });
 app.use(express.static(path.resolve('dist/client')));
+// Never send error details or stack traces to the browser.
+app.use((err: { status?: number }, _req: express.Request, res: express.Response, _next: express.NextFunction) => { res.sendStatus(err.status ?? 500); });

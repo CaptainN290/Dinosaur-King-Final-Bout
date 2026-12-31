@@ -10,7 +10,7 @@ proto.start = function (this: any, key: string, data?: object) {
   cam.once('camerafadeoutcomplete', () => {
     const next = this.scene.game.scene.getScene(key);
     next.events.once('create', () => { busy = false; next.cameras.main.fadeIn(220); });
-    start.call(this, key, data);
+    start.call(this, key, data ?? {}); // otherwise a scene keeps its last visit's data
   });
   return this;
 };

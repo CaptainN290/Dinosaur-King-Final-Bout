@@ -27,7 +27,6 @@ export class StoryScene extends Phaser.Scene {
   }
   create() {
     const p = load();
-    if (!p.name) { p.name = (window.prompt('Name your character') ?? '').trim().slice(0, 12) || 'Alex'; store(p); }
     this.lines = null; this.focus = Math.min(p.done, parts.length - 1);
     const off = onAction(a => this.act(a));
     this.scale.on('resize', this.draw, this);

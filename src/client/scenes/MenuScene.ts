@@ -4,7 +4,7 @@ import { onAction } from '../input/actions';
 import { backdrop, text } from '../ui';
 
 // [label, scene]. An empty scene means not built yet.
-const MODES = [['STORY', 'story'], ['PRACTICE', 'battle'], ['CARDS', 'cards'], ['OPTIONS', '']];
+const MODES = [['STORY', 'story'], ['PRACTICE', 'battle'], ['CARDS', 'cards'], ['OPTIONS', 'options']];
 
 export class MenuScene extends Phaser.Scene {
   private focus = 0; private note = '';
@@ -24,8 +24,7 @@ export class MenuScene extends Phaser.Scene {
   private choose(i: number) {
     this.focus = i;
     const [label, scene] = MODES[i];
-    if (label === 'OPTIONS') { this.sound.mute = !this.sound.mute; this.note = this.sound.mute ? 'SOUND OFF' : 'SOUND ON'; this.draw(); }
-    else if (scene === 'battle' && !owns('daspletosaurus')) { this.note = 'FINISH THE PROLOGUE FIRST'; this.draw(); }
+    if (scene === 'battle' && !owns('daspletosaurus')) { this.note = 'FINISH THE PROLOGUE FIRST'; this.draw(); }
     else if (scene) this.scene.start(scene);
     else { this.note = `${label} IS COMING SOON`; this.draw(); }
   }
