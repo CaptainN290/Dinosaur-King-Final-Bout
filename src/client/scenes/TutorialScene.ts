@@ -6,15 +6,15 @@ import { backdrop, text } from '../ui';
 
 const KEYS = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'DEL', 'OK'];
 // scene to show underneath, highlight box (x from screen width), Dr. Reese's line.
-const edge = (w: number) => Math.max(0, (w - 500) / 2);
+const edge = (w: number) => Math.max(0, Math.min(44, (w - 480) / 2));
 const STEPS: [string, (w: number) => number[], string][] = [
   ['menu', w => [w * 0.27 + 10, 74, 240, 46], "Story first. That's where your partner is waiting, and every win there earns you something."],
   ['menu', w => [w * 0.27, 122, 200, 44], 'Practice is for trying things out. No one gets hurt, so experiment.'],
   ['menu', w => [w * 0.27, 170, 200, 44], 'Cards holds everything you have met. Tap your own dinosaur to spend stat points and swap moves.'],
-  ['battle', w => [w - edge(w) - 96, 193, 196, 136], 'These are your moves. The small square shows which colour each one beats. Tap one to play it.'],
-  ['battle', w => [66 + edge(w), 188, 132, 66], "Watch this. At zero HP your dinosaur is out, so don't let it get that far."],
-  ['battle', w => [w / 2 - 68, 178, 80, 88], 'Losing or tying builds energy. At three, tap your special to arm it, then pick a move.'],
-  ['battle', w => [w / 2, 176, 70, 94], "That's your partner, {name}. Look after each other out there."],
+  ['battle', w => [w - edge(w) - 110, 196, 204, 148], 'These are your moves. The small square shows which colour each one beats. Tap one to play it.'],
+  ['battle', w => [66 + edge(w), 233, 136, 58], "Watch this. At zero HP your dinosaur is out, so don't let it get that far."],
+  ['battle', w => [66 + edge(w), 188, 136, 40], 'Losing or tying builds energy. At three, tap your special to arm it, then pick a move.'],
+  ['battle', w => [w / 2, 172, 70, 94], "That's your partner, {name}. Look after each other out there."],
 ];
 
 export class TutorialScene extends Phaser.Scene {

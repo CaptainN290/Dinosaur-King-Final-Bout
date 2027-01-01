@@ -87,7 +87,7 @@ export class BattleScene extends Phaser.Scene {
     this.you = fighter(dinos.find(d => d.id === this.dino)!, this.points);
     this.foe = fighter(dinos.find(d => d.id === this.rival)!);
     if (this.story?.hp) this.foe.hp = this.foe.maxHp = this.story.hp;
-    this.fallen = []; this.sel = 0; this.deal = this.slash = true; this.log = 'Pick a card'; this.armed = false; this.focus = -1;
+    this.fallen = []; this.stowed = false; this.sel = 0; this.deal = this.slash = true; this.log = 'Pick a card'; this.armed = false; this.focus = -1;
   }
   private card(x: number, y: number, f: Fighter, color: number) {
     this.add.rectangle(x, y, 62, 86, color).setStrokeStyle(3, 0xf7c35f);
@@ -98,30 +98,30 @@ export class BattleScene extends Phaser.Scene {
   }
   private status(y: number, f: Fighter, dmg = 0) {
     const x = 66 + this.edge, now = f.hp / f.maxHp;
-    slant(this, x + 4, y + 22, 124, 60, 0xf5820a);
-    slant(this, x, y + 20, 124, 60, 0x000000, 0.92);
-    text(this, x, y, f.dino.name.length > 15 ? f.dino.name.replace('saurus', '.') : f.dino.name);
-    slant(this, x, y + 15, 104, 10, 0x444444, 1, 3);
-    const bar = this.add.rectangle(x - 50, y + 15, 100, 7, now > 0.5 ? 0x5fd13a : now > 0.25 ? 0xffd23f : 0xf5820a).setOrigin(0, 0.5);
+    slant(this, x + 4, y + 20, 124, 50, 0xf5820a);
+    slant(this, x, y + 18, 124, 50, 0x000000, 0.92);
+    text(this, x, y + 1, f.dino.name.length > 15 ? f.dino.name.replace('saurus', '.') : f.dino.name);
+    this.add.rectangle(x, y + 16, 104, 9, 0x444444);
+    const bar = this.add.rectangle(x - 50, y + 16, 100, 6, now > 0.5 ? 0x5fd13a : now > 0.25 ? 0xffd23f : 0xf5820a).setOrigin(0, 0.5);
     bar.scaleX = Math.max(0, Math.min(1, (f.hp + dmg) / f.maxHp));
     this.tweens.add({ targets: bar, scaleX: now, delay: 300, duration: 550, ease: 'Cubic.easeOut' });
-    text(this, x, y + 29, `HP ${f.hp}/${f.maxHp}`);
-    [0, 1, 2].forEach(i => this.add.rectangle(x - 20 + i * 20, y + 43, 9, 9, i < f.energy ? 0xffd23f : 0x333333).setAngle(45).setStrokeStyle(1, 0xffffff));
+    text(this, x - 24, y + 31, `HP ${f.hp}/${f.maxHp}`);
+    [0, 1, 2].forEach(i => this.add.rectangle(x + 16 + i * 16, y + 31, 7, 7, i < f.energy ? 0xffd23f : 0x333333).setAngle(45).setStrokeStyle(1, 0xffffff));
   }
   private drawFight(you: Fighter, foe: Fighter, w: number, h: number) {
-    const mid = w / 2, edge = this.edge = Math.max(0, (w - 500) / 2), R = w - edge; // clear of notches
+    const mid = w / 2, edge = this.edge = Math.max(0, Math.min(44, (w - 480) / 2)), R = w - edge; // clear of notches
     scenery(this, fields.find(f => f.id === this.field)!, w, h);
     // Duel mat: a slanted stand under each dinosaur.
-    for (const y of [56, 176]) { slant(this, mid, y + 2, 98, 94, 0xf5820a, 0.85, 16); slant(this, mid, y, 88, 90, 0x000000, 0.75, 16); }
-    this.sprites = [this.wrap(() => this.card(mid, 176, you, 0xb5651d)), this.wrap(() => this.card(mid, 56, foe, 0x7a2f8f))];
-    this.status(18, foe, this.fx?.foe);
-    this.status(166, you, this.fx?.you);
+    for (const y of [50, 172]) slant(this, mid, y, 84, 90, 0x000000, 0.55, 12);
+    this.sprites = [this.wrap(() => this.card(mid, 172, you, 0xb5651d)), this.wrap(() => this.card(mid, 50, foe, 0x7a2f8f))];
+    this.status(14, foe, this.fx?.foe);
+    this.status(215, you, this.fx?.you);
     for (let i = 0; i < 3; i++) {
-      this.add.rectangle(R - 108 + i * 36, 46, 30, 42, 0xd95f00).setStrokeStyle(2, 0xf5820a);
-      text(this, R - 108 + i * 36, 46, '?');
+      this.add.rectangle(R - 96 + i * 34, 30, 26, 36, 0xd95f00).setStrokeStyle(2, 0x000000).setAngle((i - 1) * 8);
+      text(this, R - 96 + i * 34, 30, '?');
     }
-    slant(this, mid, 113, 270, 26, 0xf5820a); slant(this, mid - 3, 113, 258, 22, 0x000000);
-    text(this, mid, 113, this.log).setWordWrapWidth(246);
+    slant(this, mid, 108, 184, 28, 0x000000, 0.9);
+    text(this, mid, 108, this.log, 7).setWordWrapWidth(170);
     if (this.picking()) { this.drawPicker(w, h); return; }
     if (!you.hp || !foe.hp) {
       this.add.rectangle(mid, h / 2, 300, 100, 0x000000, 0.95).setStrokeStyle(3, 0xf5820a);
@@ -137,32 +137,57 @@ export class BattleScene extends Phaser.Scene {
     // Your hand sits inside the holder, which stays visible around the cards.
     const beats: Record<Sign, Sign> = { rock: 'scissors', paper: 'rock', scissors: 'paper' };
     const colors = { rock: 0xb5561a, paper: 0x1f5f99, scissors: 0x2f7a35 };
-    this.special(44 + edge, foe);
-    this.special(mid - 68, you, you.energy >= 3 ? () => { this.armed = !this.armed; } : undefined, 178);
-    // The holder stays clear: your hand hovers above it.
-    const x0 = R - 96;
-    if (this.textures.exists('card_holder')) this.add.image(x0, 228, 'card_holder').setDisplaySize(180, 90);
-    else slant(this, x0, 228, 170, 54, 0x2b3a42);
-    this.mine().forEach((c, i) => {
-      const s = c.sign, x = x0 + (i - 1) * 56, y = 163, key = `card_${c.name.toLowerCase().replace(/ /g, '_')}`;
+    this.special(66 + edge, foe);
+    this.special(66 + edge, you, you.energy >= 3 ? () => { this.armed = !this.armed; } : undefined, 188);
+    // Your cards fan out from one point. Tapping the holder pulls them in and deals them back.
+    const x0 = R - 110, hy = 236, pivot = 326, radius = 170;
+    const holder = this.textures.exists('card_holder') ? this.add.image(x0, hy, 'card_holder').setDisplaySize(170, 85) : slant(this, x0, hy, 160, 50, 0x2b3a42);
+    this.slot = { x: x0 - 45, y: hy - 4 };
+    this.add.zone(x0, hy + 3, 170, 56).setInteractive({ useHandCursor: true }).on('pointerup', () => this.stow(holder));
+    this.hint = text(this, x0, 196, 'TAP THE HOLDER', 8, '#ffa52b').setVisible(this.stowed);
+    this.hand = this.mine().map((c, i) => {
+      const s = c.sign, deg = (i - 1) * 19, a = deg * Math.PI / 180, key = `card_${c.name.toLowerCase().replace(/ /g, '_')}`;
       const index = this.acts.length, on = index === this.focus;
       const card = this.wrap(() => {
-        this.add.rectangle(x, y, 54, 74, on ? 0xf5820a : 0x000000);
-        this.button(x, y, 50, 70, '', () => this.turn(s), colors[s]);
-        text(this, x, y - 24, (c.short ?? c.name).toUpperCase());
-        text(this, x, y - 4, String(you.power[s]), 16);
-        text(this, x, y + 13, effect(c));
-        text(this, x - 5, y + 27, 'BEATS');
-        this.add.rectangle(x + 18, y + 27, 8, 8, colors[beats[s]]).setStrokeStyle(1, 0xffffff);
-        if (this.textures.exists(key)) this.add.image(x, y, key).setDisplaySize(50, 70);
+        this.add.rectangle(0, 0, 56, 76, on ? 0xf5820a : 0x000000);
+        this.button(0, 0, 52, 72, '', () => { if (this.stowed) { this.stowed = false; this.deal = true; } else this.turn(s); }, colors[s]);
+        text(this, 0, -25, (c.short ?? c.name).toUpperCase(), 7);
+        text(this, 0, -4, String(you.power[s]), 16);
+        text(this, 0, 14, effect(c), 7);
+        text(this, -5, 28, 'BEATS', 7);
+        this.add.rectangle(17, 28, 7, 7, colors[beats[s]]).setStrokeStyle(1, 0xffffff);
+        if (this.textures.exists(key)) this.add.image(0, 0, key).setDisplaySize(52, 72);
       });
-      const hit = card.list[1] as Phaser.GameObjects.Rectangle, rest = on ? -8 : 0;
-      const lift = (to: number) => this.tweens.add({ targets: card, y: to, duration: 120, ease: 'Back.easeOut' });
-      hit.on('pointerover', () => lift(-8)).on('pointerout', () => lift(rest));
-      card.y = this.deal ? 100 : rest;
-      if (this.deal) this.tweens.add({ targets: card, y: rest, delay: i * 80, duration: 320, ease: 'Back.easeOut' });
+      const lift = on ? 9 : 0;
+      const k = { c: card, a: deg, x: x0 + Math.sin(a) * (radius + lift), y: pivot - Math.cos(a) * (radius + lift) };
+      card.setPosition(k.x, k.y).setAngle(deg);
+      const raise = (d: number) => { if (!this.stowed) this.tweens.add({ targets: card, x: k.x + Math.sin(a) * d, y: k.y - Math.cos(a) * d, duration: 120, ease: 'Back.easeOut' }); };
+      (card.list[1] as Phaser.GameObjects.Rectangle).on('pointerover', () => raise(9)).on('pointerout', () => raise(0));
+      if (this.stowed) card.setVisible(false);
+      return k;
     });
-    this.deal = false;
+    if (this.deal) {
+      this.deal = false;
+      this.hand.forEach((k, i) => { k.c.setPosition(this.slot.x, this.slot.y).setScale(0.05); this.fly(k, i); });
+    }
+  }
+  private stowed = false; private slot = { x: 0, y: 0 }; private hint?: Phaser.GameObjects.Text;
+  private hand: { c: Phaser.GameObjects.Container; x: number; y: number; a: number }[] = [];
+  private stow(holder: Phaser.GameObjects.Image | Phaser.GameObjects.Graphics) {
+    this.stowed = !this.stowed;
+    this.hint?.setVisible(this.stowed);
+    this.hand.forEach((k, i) => this.fly(k, i));
+    const ring = this.add.circle(this.slot.x, this.slot.y, 14).setStrokeStyle(3, 0xffa52b);
+    this.tweens.add({ targets: ring, scale: this.stowed ? { from: 3, to: 0.3 } : { from: 0.3, to: 3 }, alpha: { from: 1, to: 0 }, delay: this.stowed ? 150 : 0, duration: 350, onComplete: () => ring.destroy() });
+    this.tweens.add({ targets: holder, y: holder.y + 4, duration: 90, yoyo: true, delay: this.stowed ? 280 : 0 });
+  }
+  private fly(k: BattleScene['hand'][number], i: number) {
+    this.tweens.killTweensOf(k.c);
+    if (this.stowed) this.tweens.add({ targets: k.c, x: this.slot.x, y: this.slot.y, angle: k.a - 170, scale: 0.05, delay: i * 70, duration: 300, ease: 'Back.easeIn', onComplete: () => k.c.setVisible(false) });
+    else {
+      k.c.setVisible(true);
+      this.tweens.add({ targets: k.c, x: k.x, y: k.y, angle: k.a, scale: 1, delay: i * 70, duration: 320, ease: 'Back.easeOut' });
+    }
   }
   private swoop() {
     if (!this.slash || !this.you) return;
@@ -193,18 +218,18 @@ export class BattleScene extends Phaser.Scene {
         this.tweens.add({ targets: p, x: mid + Math.cos(a) * 60, y: y + Math.sin(a) * 60, alpha: 0, delay: 100, duration: 450, onComplete: () => p.destroy() });
       }
     };
-    hit(mine, -40, 56, fx.foe, GLOW[this.you.dino.element]);
-    hit(theirs, 40, 176, fx.you, GLOW[this.foe.dino.element]);
+    hit(mine, -40, 50, fx.foe, GLOW[this.you.dino.element]);
+    hit(theirs, 40, 172, fx.you, GLOW[this.foe.dino.element]);
   }
   private mine() { return gear(this.you!.dino.id).moves.map(id => cards.find(c => c.id === id)!); }
-  private special(x: number, f: Fighter, act?: () => void, y = 110) {
-    const fx = f.dino.special, on = !!act && this.armed;
-    if (act) this.button(x, y, 72, 80, '', act, on ? 0xc4501a : 0x4a1a6b);
-    else this.add.rectangle(x, y, 72, 80, 0x2a1030).setStrokeStyle(2, 0x000000);
-    text(this, x, y - 31, 'SPECIAL', 8, '#ffa52b');
-    text(this, x, y - 11, fx.name.toUpperCase().replace(' ', '\n'));
-    text(this, x, y + 13, [fx.bonus && `+${fx.bonus} DMG`, fx.heal && `HEAL ${fx.heal}`, fx.drain && 'DRAIN'].filter(Boolean).join('\n'));
-    text(this, x, y + 32, f.energy < 3 ? `${f.energy}/3` : on ? 'ARMED' : 'READY');
+  private special(x: number, f: Fighter, act?: () => void, y = 80) {
+    const fx = f.dino.special, on = !!act && this.armed, fill = on ? 0xc4501a : 0x111111;
+    if (act) this.button(x, y, 128, 34, '', act, fill);
+    else this.add.rectangle(x, y, 128, 34, fill, 0.9);
+    this.add.rectangle(x - 62, y, 5, 34, f.energy >= 3 ? 0xffd23f : 0xf5820a);
+    text(this, x, y - 8, fx.name.toUpperCase(), 8, '#ffa52b');
+    const what = [fx.bonus && `+${fx.bonus} DMG`, fx.heal && `HEAL ${fx.heal}`, fx.drain && 'DRAIN'].filter(Boolean).join(' ');
+    text(this, x, y + 8, `${what}  ${f.energy < 3 ? `${f.energy}/3` : on ? 'ARMED' : 'READY'}`, 7);
   }
   private fallen: string[] = []; private sel = 0; private spin = 0;
   private bench() {
@@ -214,7 +239,7 @@ export class BattleScene extends Phaser.Scene {
   private picking() { return !!this.you && !!this.foe && !this.you.hp && this.foe.hp > 0 && this.bench().length > 0; }
   private send(id: string) {
     this.you = fighter(dinos.find(d => d.id === id)!, gear(id).points);
-    this.sel = 0; this.spin = 0; this.dialIn = true; this.focus = -1; this.deal = this.slash = true; this.armed = false; this.log = `Go, ${this.you.dino.name}!`;
+    this.sel = 0; this.spin = 0; this.stowed = false; this.dialIn = true; this.focus = -1; this.deal = this.slash = true; this.armed = false; this.log = `Go, ${this.you.dino.name}!`;
   }
   // A dial: cards sit on a wheel below the screen, each tilted along its spoke.
   private dialIn = true;

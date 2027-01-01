@@ -33,7 +33,6 @@ export function scenery(s: Phaser.Scene, f: { id: string; sky: string; ground: s
       else g.fillRect(x, y - t - 20, 12, t + 20).fillRect(x - 8, y - t - 20, 28, 4);
     }
   }
-  backdrop(s, false);
 }
 // Slanted plate centred on x, y.
 export function slant(s: Phaser.Scene, x: number, y: number, w: number, h: number, color: number, alpha = 1, k = 7) {
