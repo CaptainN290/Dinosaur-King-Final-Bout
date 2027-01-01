@@ -1,4 +1,6 @@
-https://raw.githubusercontent.com/CaptainN290/Dinosaur-King-Final-Bout/refs/heads/main/public/assets/title_logo.png
+<p align="center">
+  <img src="./public/assets/title_logo.png" alt="Uncflix Logo" width="180" />
+</p>
 
 # Dinosaur King: Final Bout
 
@@ -21,4 +23,4 @@ You play your own character, partnered with Daspletosaurus, and join Max, Rex an
 
 ## Saving
 
-Progress is saved to a database if set up. Each hosted copy has one shared save, so anyone with the link can play on it and overwrite it. See `docs/HOST.md` to host your own.
+Progress is saved to a database if set up. Each hosted copy has one shared save, so anyone with the link can play on it and overwrite it. See [docs/HOST.md](https://github.com/CaptainN290/Dinosaur-King-Final-Bout/blob/main/docs/HOST.md) to host your own.
