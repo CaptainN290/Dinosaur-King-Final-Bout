@@ -47,7 +47,7 @@ export class CardsScene extends Phaser.Scene {
     this.draw();
   }
   private back() { if (this.open) { this.open = ''; this.focus = 0; this.fresh = true; } else wipeTo(this, 'menu'); }
-  private button(x: number, y: number, w: number, h: number, label: string, act: () => void, color = 0x111111) {
+  private button(x: number, y: number, w: number, h: number, label: string, act: () => void, color = 0x111111): [Phaser.GameObjects.Rectangle, Phaser.GameObjects.Text] {
     const i = this.acts.push(act) - 1, on = i === this.focus;
     this.add.rectangle(x, y, w, h, color).setStrokeStyle(on ? 4 : 2, on ? 0xf5820a : 0x000000)
       .setInteractive({ useHandCursor: true }).on('pointerup', () => { if (this.dragged) return; this.focus = i; act(); this.draw(); });
