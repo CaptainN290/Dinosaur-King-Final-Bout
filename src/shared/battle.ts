@@ -11,12 +11,16 @@ const BEATS: Record<Sign, Sign> = { rock: 'scissors', paper: 'rock', scissors: '
 const STRONG: Record<string, string> = { fire: 'grass', grass: 'water', water: 'fire', lightning: 'wind', wind: 'earth', earth: 'lightning' };
 export const noPoints = (): Points => ({ rock: 0, paper: 0, scissors: 0, hp: 0 });
 export const spent = (p: Points) => p.rock + p.paper + p.scissors + p.hp;
-export function validPoints(p: unknown): p is Points {
+// A dinosaur gains one stat point each time it levels up.
+export const MAX_LEVEL = 10, XP_PER_LEVEL = 100;
+export const level = (xp = 0) => Math.min(MAX_LEVEL, 1 + Math.floor(xp / XP_PER_LEVEL));
+export const budget = (xp = 0) => 2 + level(xp);
+export function validPoints(p: unknown, max = 3): p is Points {
   const v = p as Points;
-  return !!v && [v.rock, v.paper, v.scissors, v.hp].every(n => Number.isInteger(n) && n >= 0) && spent(v) <= 3;
+  return !!v && [v.rock, v.paper, v.scissors, v.hp].every(n => Number.isInteger(n) && n >= 0) && spent(v) <= max;
 }
 export function fighter(dino: Dino, p = noPoints()): Fighter {
-  if (!validPoints(p)) throw new Error('Invalid stat points');
+  if (!validPoints(p, budget(Infinity))) throw new Error('Invalid stat points');
   const hp = dino.hp + p.hp * 2;
   const power = { rock: dino.power.rock + p.rock, paper: dino.power.paper + p.paper, scissors: dino.power.scissors + p.scissors };
   return { dino, hp, maxHp: hp, power, energy: 0 };

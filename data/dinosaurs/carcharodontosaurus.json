@@ -3,11 +3,11 @@
  "name": "Carcharodontosaurus",
  "enemy": true,
  "element": "fire",
- "hp": 22,
+ "hp": 27,
  "power": {
-  "rock": 5,
-  "paper": 3,
-  "scissors": 4
+  "rock": 6,
+  "paper": 4,
+  "scissors": 5
  },
  "special": {
   "name": "Fire Cannon",

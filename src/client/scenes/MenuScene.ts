@@ -41,7 +41,7 @@ export class MenuScene extends Phaser.Scene {
       const item = this.add.container(-220, top + i * 48, [slab, name]).setSize(190, 40).setAngle(-6)
         .setInteractive({ useHandCursor: true });
       item.on('pointerover', () => this.select(i)).on('pointerup', () => this.choose(i));
-      this.tweens.add({ targets: item, x, duration: 320, delay: 90 + i * 60, ease: 'Cubic.easeOut' });
+      this.tweens.add({ targets: item, x: x + (i === this.focus ? 24 : 0), duration: 320, delay: 90 + i * 60, ease: 'Cubic.easeOut' });
       return item;
     });
     this.note = text(this, w / 2, h - 20, '', 10);

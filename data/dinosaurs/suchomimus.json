@@ -3,10 +3,10 @@
  "name": "Suchomimus",
  "enemy": true,
  "element": "water",
- "hp": 21,
+ "hp": 19,
  "power": {
   "rock": 3,
-  "paper": 4,
+  "paper": 5,
   "scissors": 5
  },
  "special": {

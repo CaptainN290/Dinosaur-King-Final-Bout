@@ -1,11 +1,12 @@
 import Phaser from 'phaser';
 // Diagonal wipe on its own top scene, so other scenes' redraws can't interrupt it.
 export class WipeScene extends Phaser.Scene {
-  private busy = false;
+  private busy = false; private target = ''; private pending?: () => void;
   constructor() { super({ key: 'wipe', active: true }); }
   run(from: Phaser.Scene, key: string, data: object) {
-    if (this.busy) return;
-    this.busy = true;
+    // A scene that has just arrived may ask to move on before the reveal ends: keep that request.
+    if (this.busy) { if (from.scene.key === this.target) this.pending = () => this.run(from, key, data); return; }
+    this.busy = true; this.target = key;
     const { width: w, height: h } = this.scale.gameSize, lean = h * 0.5;
     this.scene.bringToTop();
     const block = this.add.zone(0, 0, w, h).setOrigin(0).setInteractive();
@@ -16,7 +17,7 @@ export class WipeScene extends Phaser.Scene {
         this.game.scene.getScene(key).events.once('create', () => {
           this.tweens.add({ targets: [...slabs].reverse(), x: w + lean * 2, duration: 260, ease: 'Cubic.easeOut',
             delay: this.tweens.stagger(45, {}),
-            onComplete: () => { slabs.forEach(s => s.destroy()); block.destroy(); this.busy = false; } });
+            onComplete: () => { slabs.forEach(s => s.destroy()); block.destroy(); this.busy = false; const next = this.pending; this.pending = undefined; next?.(); } });
         });
         from.scene.start(key, data);
       } });

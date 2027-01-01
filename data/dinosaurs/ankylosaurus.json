@@ -3,10 +3,10 @@
  "name": "Ankylosaurus",
  "enemy": true,
  "element": "earth",
- "hp": 24,
+ "hp": 28,
  "power": {
-  "rock": 5,
-  "paper": 3,
+  "rock": 6,
+  "paper": 2,
   "scissors": 3
  },
  "special": {

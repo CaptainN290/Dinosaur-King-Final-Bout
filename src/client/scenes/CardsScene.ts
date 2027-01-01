@@ -1,6 +1,6 @@
 import { wipeTo } from '../transitions';
 import Phaser from 'phaser';
-import { SIGNS, fighter, spent, noPoints, type Card } from '../../shared/battle';
+import { SIGNS, fighter, spent, budget, level, XP_PER_LEVEL, MAX_LEVEL, noPoints, type Card } from '../../shared/battle';
 import { load, store, gear, owns, fits, effect, type Gear } from '../progress';
 import { onAction } from '../input/actions';
 import { backdrop, text, slant } from '../ui';
@@ -72,7 +72,7 @@ export class CardsScene extends Phaser.Scene {
     this.list = list;
     const mineFirst = <T extends { id: string }>(a: T[]) => [...a].sort((x, y) => Number(owns(y.id)) - Number(owns(x.id)));
     const items = this.tab === 0
-      ? mineFirst(dinos).map(d => ({ id: d.id, key: `card_${d.id}`, open: true, label: d.name.replace('T. ', '').slice(0, 3).toUpperCase(), name: d.name, info: `${d.element}  HP ${fighter(d, gear(d.id).points).maxHp}` }))
+      ? mineFirst(dinos).map(d => ({ id: d.id, key: `card_${d.id}`, open: true, label: d.name.replace('T. ', '').slice(0, 3).toUpperCase(), name: d.name, info: `${d.element}  LV ${level(load().xp[d.id])}  HP ${fighter(d, gear(d.id).points).maxHp}` }))
       : mineFirst(cards).map(c => ({ id: c.id, key: art(c.name), open: false, label: (c.short ?? c.name).toUpperCase(), name: c.name, info: `${TYPE[c.sign]}  ${effect(c)}` }));
     if (!items.some(i => i.id === this.sel)) this.sel = items[0].id;
     this.ids = items.map(i => i.id);
@@ -114,6 +114,7 @@ export class CardsScene extends Phaser.Scene {
     else if (it.open) this.button(px, 242, 110, 28, 'CUSTOMISE', () => pick(it), 0xd95f00);
   }
   private drawDino(mid: number) {
+    const xp = load().xp[this.open] ?? 0;
     const d = dinos.find(x => x.id === this.open)!, g = gear(d.id), f = fighter(d, g.points);
     const { width: w, height: h } = this.scale.gameSize;
     if (this.textures.exists('bg_card_detail')) this.add.image(mid, h / 2, 'bg_card_detail').setDisplaySize(w, h);
@@ -126,15 +127,15 @@ export class CardsScene extends Phaser.Scene {
       pic.setScale(Math.min(124 / pic.width, 168 / pic.height));
       this.tweens.add({ targets: pic, x: { from: ax - 60, to: ax }, alpha: { from: this.bump ? 1 : 0, to: 1 }, duration: this.bump ? 0 : 320, ease: 'Cubic.easeOut' });
     }
-    slant(this, ax, 244, 130, 26, 0x000000); text(this, ax, 244, `${d.element.toUpperCase()}  HP ${f.maxHp}`);
-    const free = 3 - spent(g.points);
+    slant(this, ax, 244, 130, 26, 0x000000); text(this, ax, 244, `${d.element.toUpperCase()}  -  LV ${level(xp)}`);
+    const free = budget(xp) - spent(g.points);
     text(this, cx - 70, 58, 'STAT POINTS', 9);
-    [0, 1, 2].forEach(i => this.add.rectangle(cx - 16 + i * 18, 58, 9, 9, i < free ? 0xffd23f : 0x333333).setAngle(45).setStrokeStyle(1, 0xffffff));
+    text(this, cx - 2, 58, `${free} / ${budget(xp)}`, 12, '#ffd23f');
     (['rock', 'paper', 'scissors', 'hp'] as const).forEach((k, i) => {
       const y = 83 + i * 29, value = k === 'hp' ? f.maxHp : f.power[k];
-      const [box, label] = this.button(cx, y, 250, 26, '', () => { if (spent(g.points) < 3) { this.bump = k; save(d.id, { ...g, points: { ...g.points, [k]: g.points[k] + 1 } }); } });
+      const [box, label] = this.button(cx, y, 250, 26, '', () => { if (free > 0) { this.bump = k; save(d.id, { ...g, points: { ...g.points, [k]: g.points[k] + 1 } }); } });
       label.setText(k === 'hp' ? 'HP' : TYPE[k]).setX(cx - 90);
-      const fill = this.add.rectangle(cx - 55, y, Math.min(140, value * (k === 'hp' ? 5 : 14)), 10, k === 'hp' ? 0x5fd13a : COLOR[k]).setOrigin(0, 0.5);
+      const fill = this.add.rectangle(cx - 55, y, Math.min(140, value * (k === 'hp' ? 3.2 : 9)), 10, k === 'hp' ? 0x5fd13a : COLOR[k]).setOrigin(0, 0.5);
       text(this, cx + 96, y, `${value}`, 12); text(this, cx + 115, y, free ? '+' : '', 14, '#ffa52b');
       if (this.bump === k) {
         this.tweens.add({ targets: fill, scaleX: { from: 0.5, to: 1 }, duration: 300, ease: 'Back.easeOut' });
@@ -155,6 +156,8 @@ export class CardsScene extends Phaser.Scene {
       }, COLOR[s]);
       if (this.bump === s + 'card') this.tweens.add({ targets: [box, label], scaleX: { from: 0, to: 1 }, duration: 220, ease: 'Back.easeOut' });
     });
-    if (!this.bump) this.bump = 'shown';
+    this.bump = 'shown'; // so a spent +1 never replays
+    this.add.rectangle(ax - 55, 263, 110, 5, 0x333333).setOrigin(0, 0.5);
+    this.add.rectangle(ax - 55, 263, 110 * (level(xp) === MAX_LEVEL ? 1 : (xp % XP_PER_LEVEL) / XP_PER_LEVEL), 5, 0xffd23f).setOrigin(0, 0.5);
   }
 }

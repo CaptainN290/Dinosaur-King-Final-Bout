@@ -1,8 +1,8 @@
 import { wipeTo } from '../transitions';
 import Phaser from 'phaser';
-import { SIGNS, fighter, playTurn, aiPick, noPoints, spent, type Dino, type Card, type Fighter, type Sign } from '../../shared/battle';
+import { SIGNS, fighter, playTurn, aiPick, noPoints, spent, level, type Dino, type Card, type Fighter, type Sign } from '../../shared/battle';
 import { dinos, cards, fields } from '../data';
-import { load, store, gear, owns, effect } from '../progress';
+import { load, store, gear, owns, effect, award, type Gain } from '../progress';
 import { onAction } from '../input/actions';
 import { backdrop, text, scenery, slant } from '../ui';
 
@@ -13,20 +13,21 @@ const GLOW: Record<string, number> = { fire: 0xff5a1f, water: 0x3fb6ff, grass: 0
 export class BattleScene extends Phaser.Scene {
   private dino = 'daspletosaurus'; private rival = 'saichania'; private points = noPoints();
   private you?: Fighter; private foe?: Fighter; private armed = false; private log = '';
+  private gains: Gain[] = []; private freshWin = false; private boot: object = {};
   private acts: (() => void)[] = []; private focus = -1;
   constructor() { super('battle'); }
   preload() { dinos.forEach(d => this.load.image(d.id, `assets/${d.id}.png`)); this.load.image('card_holder', 'assets/card_holder.png'); fields.forEach(f => this.load.image(`bg_${f.id}`, `assets/bg_${f.id}.png`)); [...dinos.map(d => d.id), ...cards.map(c => c.name.toLowerCase().replace(/ /g, '_'))].forEach(k => this.load.image(`card_${k}`, `assets/card_${k}.png`)); }
   private story?: Story; private field = 'excavation'; private deal = false; private sprites: Phaser.GameObjects.Container[] = [];
   private fx?: { you: number; foe: number }; private slash = false; private edge = 0; private demo = false;
   init(d: { story?: Story; demo?: boolean }) {
-    this.demo = !!d.demo;
+    this.demo = !!d.demo; this.boot = d; this.shownL = this.shownR = '';
     this.story = d.story; this.you = undefined; this.focus = -1;
     if (d.story) { this.dino = 'daspletosaurus'; this.rival = d.story.foe; this.field = d.story.field ?? this.field; }
     else if (!this.owned().includes(this.dino)) this.dino = 'daspletosaurus';
   }
   private owned() { return dinos.map(d => d.id).filter(owns); }
-  private cycle(y: number, list: string[], cur: string, set: (id: string) => void, name = (id: string) => dinos.find(d => d.id === id)!.name) {
-    this.button(this.scale.width / 2, y, 240, 26, list.length > 1 ? `< ${name(cur)} >` : name(cur), () => set(list[(list.indexOf(cur) + 1) % list.length]));
+  private cycle(x: number, y: number, width: number, list: string[], cur: string, set: (id: string) => void, name = (id: string) => dinos.find(d => d.id === id)!.name) {
+    this.button(x, y, width, 26, list.length > 1 ? `< ${name(cur)} >` : name(cur), () => set(list[(list.indexOf(cur) + 1) % list.length]));
   }
   create() {
     if (this.demo) { this.dino = 'daspletosaurus'; this.rival = 'saichania'; this.start(); this.slash = false; }
@@ -37,7 +38,7 @@ export class BattleScene extends Phaser.Scene {
         else if (a === 'next' || a === 'prev') { this.spin = a === 'next' ? 1 : -1; this.sel = (this.sel + this.spin + list.length) % list.length; }
         this.draw(); return;
       }
-      if (a === 'back') { this.leave(); return; }
+      if (a === 'back') { if (this.canPause()) this.pause(); else this.leave(); return; }
       const n = this.acts.length;
       if (!n) return;
       if (a === 'confirm') this.acts[this.focus]?.();
@@ -67,19 +68,50 @@ export class BattleScene extends Phaser.Scene {
     this.animate();
     this.swoop();
   }
+  private shownL = ''; private shownR = '';
+  // Face-off: your corner on the left, the rival's on the right.
   private drawSetup(mid: number) {
-    text(this, mid, 28, `YOUR DINOSAUR - ${load().wins}W ${load().losses}L`, 8, '#ffa52b');
-    this.cycle(52, this.story ? [...new Set(['daspletosaurus', ...this.owned()])] : this.owned(), this.dino, v => { this.dino = v; });
-    text(this, mid, 82, this.story ? this.story.rival.toUpperCase() : 'RIVAL', 8, '#ffa52b');
-    this.cycle(106, this.story ? [this.rival] : dinos.filter(d => d.enemy && !d.later).map(d => d.id), this.rival, v => { this.rival = v; });
-    this.cycle(132, this.story ? [this.field] : fields.map(f => f.id), this.field, v => { this.field = v; }, id => {
+    const { width: w, height: h } = this.scale.gameSize, left = w * 0.2, right = w * 0.8, plate = Math.min(180, w * 0.32);
+    const mine = dinos.find(d => d.id === this.dino)!, theirs = dinos.find(d => d.id === this.rival)!;
+    const newL = this.shownL !== mine.id, newR = this.shownR !== theirs.id;
+    this.shownL = mine.id; this.shownR = theirs.id;
+    this.add.graphics().fillStyle(0xd95f00).fillTriangle(0, 0, mid + 36, 0, mid - 36, h).fillTriangle(0, 0, mid - 36, h, 0, h)
+      .fillStyle(0x2c3e66).fillTriangle(mid + 36, 0, w, 0, w, h).fillTriangle(mid + 36, 0, w, h, mid - 36, h)
+      .fillStyle(0xffffff).fillTriangle(mid + 30, 0, mid + 42, 0, mid - 30, h).fillTriangle(mid + 30, 0, mid - 30, h, mid - 42, h);
+    const show = (d: Dino, x: number, from: number, flip: boolean, fresh: boolean) => {
+      if (!this.textures.exists(d.id)) { text(this, x, 122, d.name.toUpperCase(), 14); return; }
+      const size = Math.min(w * 0.42, 215);
+      for (const [dx, dy, shade] of [[7, 130, true], [0, 124, false]] as const) {
+        const pic = this.add.image(x + dx, dy, d.id).setDisplaySize(size, size).setFlipX(flip);
+        if (shade) pic.setTint(0x000000).setAlpha(0.45);
+        if (fresh) this.tweens.add({ targets: pic, x: { from: x + dx + from, to: x + dx }, duration: 340, ease: 'Back.easeOut' });
+      }
+    };
+    show(mine, left, -w * 0.4, false, newL);
+    show(theirs, right, w * 0.4, true, newR);
+    const vs = text(this, mid, 122, 'VS', 40, '#ffd23f').setAngle(-8);
+    if (newL || newR) this.tweens.add({ targets: vs, scale: { from: 3, to: 1 }, alpha: { from: 0, to: 1 }, delay: 220, duration: 260, ease: 'Back.easeOut' });
+    slant(this, mid, 16, 160, 22, 0x000000);
+    text(this, mid, 16, `RECORD ${load().wins}W - ${load().losses}L`, 8, '#ffa52b');
+    text(this, left, 68, 'YOU', 16);
+    text(this, right, 68, (this.story?.rival ?? 'RIVAL').toUpperCase(), 16);
+    this.cycle(left, 190, plate, this.story ? [...new Set(['daspletosaurus', ...this.owned()])] : this.owned(), this.dino, v => { this.dino = v; });
+    this.cycle(right, 190, plate, this.story ? [this.rival] : dinos.filter(d => d.enemy && !d.later).map(d => d.id), this.rival, v => { this.rival = v; });
+    this.cycle(mid, 44, 220, this.story ? [this.field] : fields.map(f => f.id), this.field, v => { this.field = v; }, id => {
       const f = fields.find(x => x.id === id)!;
       return (f.boost ? `${f.name} - ${f.boost} +1` : f.name).toUpperCase();
     });
-    const d = dinos.find(x => x.id === this.dino)!, f = fighter(d, gear(d.id).points);
-    text(this, mid, 180, `HP ${f.maxHp}\nCRUSH ${f.power.rock}  SWEEP ${f.power.paper}  SLASH ${f.power.scissors}\n\nSET POINTS AND MOVES IN CARDS`);
-    this.button(mid - 176, 225, 80, 28, 'BACK', () => this.leave());
-    this.button(mid + 94, 225, 236, 28, 'DUEL!', () => this.start(), 0xc4501a);
+    const stats = (x: number, f: Fighter, lead: string) => {
+      text(this, x, 213, `${lead}HP ${f.maxHp}  ${f.dino.element.toUpperCase()}`);
+      text(this, x, 229, `CRUSH ${f.power.rock}  SWEEP ${f.power.paper}  SLASH ${f.power.scissors}`, 7);
+    };
+    const foe = fighter(theirs);
+    if (this.story?.hp) foe.maxHp = this.story.hp;
+    stats(left, fighter(mine, gear(mine.id).points), `LV ${level(load().xp[mine.id])}  `);
+    stats(right, foe, '');
+    text(this, mid, h - 12, 'SET POINTS AND MOVES IN CARDS', 7);
+    this.button(mid, 226, 80, 24, 'BACK', () => this.leave());
+    this.button(mid, 184, 108, 40, 'DUEL!', () => this.start(), 0xf5820a);
   }
   private start() {
     this.points = gear(this.dino).points;
@@ -100,7 +132,7 @@ export class BattleScene extends Phaser.Scene {
     const x = 66 + this.edge, now = f.hp / f.maxHp;
     slant(this, x + 4, y + 20, 124, 50, 0xf5820a);
     slant(this, x, y + 18, 124, 50, 0x000000, 0.92);
-    text(this, x, y + 1, f.dino.name.length > 15 ? f.dino.name.replace('saurus', '.') : f.dino.name);
+    text(this, x, y + 1, (f.dino.name.length > 12 ? f.dino.name.replace('saurus', '.') : f.dino.name) + (y > 100 ? `  LV ${level(load().xp[f.dino.id])}` : ''));
     this.add.rectangle(x, y + 16, 104, 9, 0x444444);
     const bar = this.add.rectangle(x - 50, y + 16, 100, 6, now > 0.5 ? 0x5fd13a : now > 0.25 ? 0xffd23f : 0xf5820a).setOrigin(0, 0.5);
     bar.scaleX = Math.max(0, Math.min(1, (f.hp + dmg) / f.maxHp));
@@ -127,11 +159,8 @@ export class BattleScene extends Phaser.Scene {
       this.add.rectangle(mid, h / 2, 300, 100, 0x000000, 0.95).setStrokeStyle(3, 0xf5820a);
       text(this, mid, h / 2 - 22, you.hp ? 'YOU WIN!' : 'YOU LOSE', 16);
       const s = this.story;
-      if (s && you.hp) this.button(mid, h / 2 + 20, 180, 28, 'CONTINUE', () => wipeTo(this, 'story', { won: s.part }));
-      else {
-      this.button(mid - 72, h / 2 + 20, 128, 28, 'AGAIN', () => { this.you = undefined; this.focus = -1;  });
-      this.button(mid + 72, h / 2 + 20, 128, 28, 'MENU', () => this.leave());
-      }
+      const result = { won: you.hp > 0, gains: this.gains, fresh: this.freshWin, story: s };
+      this.button(mid, h / 2 + 20, 180, 28, 'CONTINUE', () => { if (s && result.won) wipeTo(this, 'story', { won: s.part, result }); else wipeTo(this, 'result', result); });
       return;
     }
     // Your hand sits inside the holder, which stays visible around the cards.
@@ -166,6 +195,7 @@ export class BattleScene extends Phaser.Scene {
       if (this.stowed) card.setVisible(false);
       return k;
     });
+    if (!this.demo) this.button(mid + 84, 20, 52, 26, 'PAUSE', () => this.pause());
     if (this.deal) {
       this.deal = false;
       this.hand.forEach((k, i) => { k.c.setPosition(this.slot.x, this.slot.y).setScale(0.05); this.fly(k, i); });
@@ -284,6 +314,11 @@ export class BattleScene extends Phaser.Scene {
     text(this, mid, h / 2 + 109, 'TAP THE TOP CARD TO SEND IT OUT', 7, '#ffa52b');
     this.dialIn = false; this.spin = 0;
   }
+  private canPause() { return !this.demo && !!this.you?.hp && !!this.foe?.hp; }
+  private pause() {
+    this.scene.launch('pause', { dino: this.you!.dino.id, name: this.you!.dino.name, story: !!this.story, boot: this.boot });
+    this.scene.pause();
+  }
   private leave() {
     this.focus = -1;
     wipeTo(this, 'menu');
@@ -297,6 +332,8 @@ export class BattleScene extends Phaser.Scene {
     this.armed = false;
     if (!you.hp) this.fallen.push(you.dino.id);
     if (!foe.hp || (!you.hp && !this.bench().length)) { const p = load(); if (you.hp > 0) p.wins++; else p.losses++;
+      this.gains = award(p, [...this.fallen, you.dino.id], you.hp > 0);
+      this.freshWin = !!this.story && p.done <= this.story.part;
       if (this.story && you.hp > 0) p.done = Math.max(p.done, this.story.part + 1); // saved the moment you win
       store(p); }
   }

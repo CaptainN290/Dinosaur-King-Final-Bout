@@ -20,7 +20,8 @@ const speakers = new Set(parts.flatMap(p => [...p.lines, ...(p.after ?? [])].map
 export class StoryScene extends Phaser.Scene {
   private part = 0; private lines: Line[] | null = null; private i = 0; private focus = 0; private post = false; private won?: number;
   constructor() { super('story'); }
-  init(d: { won?: number }) { this.won = d.won; }
+  private result?: object; private play?: number;
+  init(d: { won?: number; result?: object; play?: number }) { this.won = d.won; this.result = d.result; this.play = d.play; }
   preload() { parts.forEach(p => p.art && this.load.image(p.art, `assets/${p.art}.png`));
     speakers.forEach(s => this.load.image(`icon_${slug(s)}`, `assets/icon_${slug(s)}.png`));
     this.load.image('dialogue_box', 'assets/dialogue_box.png');
@@ -28,15 +29,17 @@ export class StoryScene extends Phaser.Scene {
   }
   create() {
     const p = load();
-    this.lines = null; this.shown = -1; this.focus = Math.min(p.done, parts.length - 1);
+    this.lines = null; this.shown = -1; const newest = Math.min(p.done, parts.length - 1);
+    this.focus = Math.min(this.registry.get('storyFocus') ?? newest, newest);
     const off = onAction(a => this.act(a));
     this.scale.on('resize', this.draw, this);
     this.events.once('shutdown', () => { off(); this.scale.off('resize', this.draw, this); });
-    if (this.won !== undefined) this.talk(this.won, true); else this.draw();
+    if (this.play !== undefined) this.talk(this.play, false);
+    else if (this.won !== undefined) this.talk(this.won, true); else this.draw();
   }
   private act(a: Action) {
     if (this.lines) {
-      if (a === 'confirm') this.advance(); else if (a === 'back') { this.lines = null; this.draw(); }
+      if (a === 'confirm') this.advance(); else if (a === 'back') { if (this.post && this.result) this.finish(); else { this.lines = null; this.draw(); } }
     } else if (a === 'back') wipeTo(this, 'menu');
     else if (a === 'confirm') this.talk(this.focus, false);
     else {
@@ -46,7 +49,7 @@ export class StoryScene extends Phaser.Scene {
     }
   }
   private talk(part: number, post: boolean) {
-    this.part = part; this.post = post; this.i = 0;
+    this.part = this.focus = part; this.post = post; this.registry.set('storyFocus', part); this.i = 0;
     this.lines = (post ? parts[part].after : parts[part].lines) ?? [];
     if (this.lines.length) this.draw(); else this.finish();
   }
@@ -61,10 +64,15 @@ export class StoryScene extends Phaser.Scene {
     p.done = Math.max(p.done, this.part + 1);
     p.unlocked = [...new Set([...p.unlocked, ...(parts[this.part].unlock ?? [])])];
     store(p);
-    this.lines = null; this.focus = Math.min(p.done, parts.length - 1); this.draw();
+    if (this.post && this.result) { wipeTo(this, 'result', this.result); return; }
+    // Move on to the next stop only within this chapter.
+    const chapter = (n: number) => chapters.findIndex(c => c.parts.includes(parts[n]));
+    const n = this.part + 1;
+    this.lines = null; this.focus = p.done === n && n < parts.length && chapter(n) === chapter(this.part) ? n : this.part; this.draw();
   }
   private shown = -1;
   private draw() {
+    this.registry.set('storyFocus', this.focus);
     this.tweens.killAll();
     this.children.removeAll(true);
     const { width: w, height: h } = this.scale.gameSize;

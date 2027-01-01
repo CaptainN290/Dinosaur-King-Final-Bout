@@ -3,11 +3,11 @@
  "name": "Torosaurus",
  "enemy": true,
  "element": "lightning",
- "hp": 24,
+ "hp": 26,
  "power": {
-  "rock": 5,
+  "rock": 6,
   "paper": 3,
-  "scissors": 3
+  "scissors": 2
  },
  "special": {
   "name": "Lightning Strike",

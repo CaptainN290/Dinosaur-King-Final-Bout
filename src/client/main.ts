@@ -2,6 +2,8 @@ import { MenuScene } from './scenes/MenuScene';
 import { StoryScene } from './scenes/StoryScene';
 import { CardsScene } from './scenes/CardsScene';
 import { sync } from './progress';
+import { ResultScene } from './scenes/ResultScene';
+import { PauseScene } from './scenes/PauseScene';
 import { WipeScene } from './transitions';
 import { SplashScene } from './scenes/SplashScene';
 import './input/gamepad';
@@ -22,7 +24,7 @@ function size() {
 await new FontFace('Anton', 'url(assets/fonts/Anton-Regular.ttf)').load().then(f => document.fonts.add(f)).catch(() => {});
 await sync();
 const game = new Phaser.Game({
-  type: Phaser.AUTO, parent: 'game', pixelArt: true, scene: [SplashScene, OptionsScene, TitleScene, MenuScene, StoryScene, CardsScene, BattleScene, TutorialScene, WipeScene],
+  type: Phaser.AUTO, parent: 'game', pixelArt: true, scene: [SplashScene, OptionsScene, TitleScene, MenuScene, StoryScene, CardsScene, BattleScene, TutorialScene, ResultScene, PauseScene, WipeScene],
   scale: { mode: Phaser.Scale.NONE, ...size() },
 });
 // Some phones report rotation late or not at all, so also check the screen's size regularly.

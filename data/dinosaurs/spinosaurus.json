@@ -3,10 +3,10 @@
  "name": "Spinosaurus",
  "enemy": true,
  "element": "water",
- "hp": 20,
+ "hp": 23,
  "power": {
   "rock": 3,
-  "paper": 5,
+  "paper": 6,
   "scissors": 4
  },
  "special": {

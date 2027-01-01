@@ -2,10 +2,10 @@
  "id": "paris",
  "name": "Paris",
  "element": "grass",
- "hp": 20,
+ "hp": 19,
  "power": {
-  "rock": 3,
-  "paper": 5,
+  "rock": 2,
+  "paper": 6,
   "scissors": 3
  },
  "special": {

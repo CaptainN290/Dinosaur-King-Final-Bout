@@ -3,11 +3,11 @@
  "name": "Styracosaurus",
  "enemy": true,
  "element": "lightning",
- "hp": 22,
+ "hp": 25,
  "power": {
   "rock": 4,
   "paper": 3,
-  "scissors": 5
+  "scissors": 6
  },
  "special": {
   "name": "Lightning Spear",

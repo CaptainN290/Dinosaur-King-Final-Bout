@@ -11,8 +11,9 @@ export function backdrop(s: Phaser.Scene, fill = true) {
     g.fillStyle(0x000000).fillRect(0, 0, w, h);
     g.fillStyle(0xd95f00).fillTriangle(w * 0.45, 0, w, 0, w, h).fillTriangle(w * 0.45, 0, w, h, w * 0.2, h);
     g.fillStyle(0xffffff).fillTriangle(w * 0.43, 0, w * 0.445, 0, w * 0.19, h);
-    g.fillStyle(0x000000, 0.35);
-    for (let i = 0; i < 3; i++) g.fillTriangle(w - 20 - i * 34, 10, w - 10 - i * 34, 16, w - 110 - i * 34, h * 0.7);
+    g.fillStyle(0x000000, 0.4);
+    // Three claw marks tearing in from the top right corner.
+    g.fillTriangle(w - 42, -4, w - 24, -4, w - 140, h * 0.55).fillTriangle(w - 10, -8, w + 10, 10, w - 120, h * 0.72).fillTriangle(w + 4, 24, w + 4, 44, w - 96, h * 0.86);
   }
   g.fillStyle(0xffffff);
   for (let x = 0; x < w; x += 22) g.fillTriangle(x, h, x + 11, h - 9 - (x % 3) * 2, x + 22, h);

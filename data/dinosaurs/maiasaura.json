@@ -3,10 +3,10 @@
  "name": "Maiasaura",
  "enemy": true,
  "element": "grass",
- "hp": 23,
+ "hp": 27,
  "power": {
-  "rock": 3,
-  "paper": 5,
+  "rock": 2,
+  "paper": 6,
   "scissors": 3
  },
  "special": {

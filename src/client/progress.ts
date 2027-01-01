@@ -1,13 +1,20 @@
 import { chapters, cards, dinos } from './data';
-import { noPoints, type Points } from '../shared/battle';
+import { noPoints, MAX_LEVEL, XP_PER_LEVEL, type Points } from '../shared/battle';
 export type Gear = { points: Points; moves: string[] };
-export type Progress = { name: string; done: number; unlocked: string[]; seen: string[]; gear: Record<string, Gear>; wins: number; losses: number; at: number; tutorial?: boolean };
+export type Progress = { name: string; done: number; unlocked: string[]; seen: string[]; gear: Record<string, Gear>; wins: number; losses: number; at: number; tutorial?: boolean; xp: Record<string, number> };
+export type Gain = { id: string; from: number; to: number };
+// Every dinosaur that fought earns experience, more for a win.
+export const award = (p: Progress, team: string[], won: boolean): Gain[] => [...new Set(team)].map(id => {
+  const from = p.xp[id] ?? 0, to = Math.min((MAX_LEVEL - 1) * XP_PER_LEVEL, from + (won ? 60 : 25));
+  p.xp = { ...p.xp, [id]: to }; // never mutate the shared blank
+  return { id, from, to };
+});
 const KEY = 'dkfb-story';
 // The copy in memory is the truth, so play still counts if the phone refuses to store it.
 export let saveStatus = 'NOT SAVED YET';
 let memory = '';
 function read(): Progress {
-  const blank = { name: '', done: 0, unlocked: [], seen: [], gear: {}, wins: 0, losses: 0, at: 0 };
+  const blank = { name: '', done: 0, unlocked: [], seen: [], gear: {}, wins: 0, losses: 0, at: 0, xp: {} };
   try { memory ||= localStorage.getItem(KEY) ?? ''; } catch { /* storage blocked */ }
   try { return { ...blank, ...JSON.parse(memory || '{}') }; } catch { return blank; }
 }

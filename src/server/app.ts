@@ -3,17 +3,18 @@ import { rateLimit } from 'express-rate-limit';
 import path from 'node:path';
 import { readdirSync, readFileSync } from 'node:fs';
 import { pool } from './db.js';
-import { SIGNS, validPoints } from '../shared/battle.js';
+import { SIGNS, validPoints, budget } from '../shared/battle.js';
 
 const load = (dir: string) => readdirSync(`data/${dir}`).map(f => JSON.parse(readFileSync(`data/${dir}/${f}`, 'utf8')) as { id: string; sign?: string });
 const dinos = load('dinosaurs'), cards = load('cards');
 const ids = new Set([...dinos, ...cards].map(x => x.id));
 const count = (n: unknown) => Number.isSafeInteger(n) && (n as number) >= 0;
 const known = (a: unknown) => Array.isArray(a) && a.length <= ids.size && a.every(i => ids.has(i));
+const validXp = (x: unknown) => x === undefined || (!!x && typeof x === 'object' && Object.entries(x).every(([id, n]) => dinos.some(d => d.id === id) && count(n)));
 export function validProgress(p: any): boolean {
   return !!p && typeof p.name === 'string' && p.name.length <= 12 && [p.done, p.wins, p.losses, p.at].every(count)
-    && known(p.unlocked) && known(p.seen) && !!p.gear && typeof p.gear === 'object'
-    && Object.entries<any>(p.gear).every(([id, g]) => dinos.some(d => d.id === id) && validPoints(g?.points)
+    && known(p.unlocked) && known(p.seen) && validXp(p.xp) && !!p.gear && typeof p.gear === 'object'
+    && Object.entries<any>(p.gear).every(([id, g]) => dinos.some(d => d.id === id) && validPoints(g?.points, budget(p.xp?.[id]))
       && Array.isArray(g.moves) && g.moves.length === 3 && g.moves.every((m: string, i: number) => cards.some(c => c.id === m && c.sign === SIGNS[i])));
 }
 
@@ -36,10 +37,10 @@ app.get('/api/save', async (_req, res) => {
 });
 app.put('/api/save', async (req, res) => {
   if (!validProgress(req.body)) { res.sendStatus(400); return; }
-  const { name, done, unlocked, seen, gear, wins, losses, at, tutorial } = req.body;
+  const { name, done, unlocked, seen, gear, wins, losses, at, tutorial, xp = {} } = req.body;
   // An older copy never overwrites a newer one.
   await pool!.query(`insert into progress (data) values ($1) on conflict (id) do update set data = excluded.data, updated_at = now()
-    where (progress.data->>'at')::bigint <= (excluded.data->>'at')::bigint`, [{ name, done, unlocked, seen, gear, wins, losses, at, tutorial: tutorial === true }]);
+    where (progress.data->>'at')::bigint <= (excluded.data->>'at')::bigint`, [{ name, done, unlocked, seen, gear, wins, losses, at, tutorial: tutorial === true, xp }]);
   res.sendStatus(204);
 });
 // Link previews need full addresses, so fill in this host's own.

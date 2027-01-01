@@ -3,11 +3,11 @@
  "name": "Allosaurus",
  "enemy": true,
  "element": "wind",
- "hp": 22,
+ "hp": 20,
  "power": {
   "rock": 3,
   "paper": 4,
-  "scissors": 5
+  "scissors": 7
  },
  "special": {
   "name": "Tornado Toss",
