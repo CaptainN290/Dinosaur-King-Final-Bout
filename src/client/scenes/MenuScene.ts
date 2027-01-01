@@ -56,7 +56,7 @@ export class MenuScene extends Phaser.Scene {
         .fillTriangle(-92 + dx, -18 + dy, 100 + dx, -20 + dy, 84 + dx, 18 + dy)
         .fillTriangle(-92 + dx, -18 + dy, 84 + dx, 18 + dy, -104 + dx, 16 + dy);
       slab.clear();
-      if (on) { quad(0xe0002a, 10, 6); quad(0xffffff, 0, 0); slab.fillStyle(0xe0002a).fillTriangle(-128, -14, -98, 0, -128, 12); }
+      if (on) { quad(0xf5820a, 10, 6); quad(0xffffff, 0, 0); slab.fillStyle(0xf5820a).fillTriangle(-128, -14, -98, 0, -128, 12); }
       else quad(0x000000, 0, 0);
       name.setColor(on ? '#000000' : '#ffffff').setStroke(on ? '#ffffff' : '#000000', 2);
       if (item.x > -200) { this.tweens.killTweensOf(item); this.tweens.add({ targets: item, x: x + (on ? 24 : 0), scale: on ? 1.15 : 0.85, duration: 180, ease: 'Back.easeOut' }); }

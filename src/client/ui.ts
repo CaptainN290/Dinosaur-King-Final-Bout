@@ -9,14 +9,14 @@ export function backdrop(s: Phaser.Scene, fill = true) {
   const { width: w, height: h } = s.scale.gameSize, g = s.add.graphics();
   if (fill) {
     g.fillStyle(0x000000).fillRect(0, 0, w, h);
-    g.fillStyle(0xb80022).fillTriangle(w * 0.45, 0, w, 0, w, h).fillTriangle(w * 0.45, 0, w, h, w * 0.2, h);
+    g.fillStyle(0xd95f00).fillTriangle(w * 0.45, 0, w, 0, w, h).fillTriangle(w * 0.45, 0, w, h, w * 0.2, h);
     g.fillStyle(0xffffff).fillTriangle(w * 0.43, 0, w * 0.445, 0, w * 0.19, h);
     g.fillStyle(0x000000, 0.35);
     for (let i = 0; i < 3; i++) g.fillTriangle(w - 20 - i * 34, 10, w - 10 - i * 34, 16, w - 110 - i * 34, h * 0.7);
   }
   g.fillStyle(0xffffff);
   for (let x = 0; x < w; x += 22) g.fillTriangle(x, h, x + 11, h - 9 - (x % 3) * 2, x + 22, h);
-  g.fillStyle(0xe0002a).fillTriangle(0, 0, w, 0, 0, 7);
+  g.fillStyle(0xf5820a).fillTriangle(0, 0, w, 0, 0, 7);
 }
 // Battlefield: the owner's bg_<id>.png if present, otherwise simple drawn scenery.
 export function scenery(s: Phaser.Scene, f: { id: string; sky: string; ground: string; detail: string; shape: string }, w: number, h: number) {
@@ -34,4 +34,9 @@ export function scenery(s: Phaser.Scene, f: { id: string; sky: string; ground: s
     }
   }
   backdrop(s, false);
+}
+// Slanted plate centred on x, y.
+export function slant(s: Phaser.Scene, x: number, y: number, w: number, h: number, color: number, alpha = 1, k = 7) {
+  return s.add.graphics({ x, y }).fillStyle(color, alpha).fillTriangle(k - w / 2, -h / 2, w / 2 + k, -h / 2, w / 2 - k, h / 2)
+    .fillTriangle(k - w / 2, -h / 2, w / 2 - k, h / 2, -w / 2 - k, h / 2);
 }

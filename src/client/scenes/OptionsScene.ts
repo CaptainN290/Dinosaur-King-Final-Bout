@@ -33,11 +33,11 @@ export class OptionsScene extends Phaser.Scene {
     this.children.removeAll(true);
     const { width: w, height: h } = this.scale.gameSize;
     backdrop(this);
-    text(this, w / 2, 40, 'OPTIONS', 16, '#ff4562');
+    text(this, w / 2, 40, 'OPTIONS', 16, '#ffa52b');
     text(this, w / 2, h - 30, saveStatus);
     this.items().forEach(([label, act], i) => {
       const y = h / 2 + (i - 1) * 48, on = i === this.focus;
-      this.add.rectangle(w / 2, y, 220, 36, 0x111111).setStrokeStyle(on ? 4 : 2, on ? 0xe0002a : 0x000000)
+      this.add.rectangle(w / 2, y, 220, 36, 0x111111).setStrokeStyle(on ? 4 : 2, on ? 0xf5820a : 0x000000)
         .setInteractive({ useHandCursor: true }).on('pointerup', () => { this.focus = i; act(); this.draw(); });
       text(this, w / 2, y, label);
     });

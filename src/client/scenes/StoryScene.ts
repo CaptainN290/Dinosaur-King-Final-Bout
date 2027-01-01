@@ -3,7 +3,7 @@ import { wipeTo } from '../transitions';
 import Phaser from 'phaser';
 import { onAction, type Action } from '../input/actions';
 import { fields } from '../data';
-import { backdrop, text, scenery } from '../ui';
+import { backdrop, text, scenery, slant } from '../ui';
 import { chapters as story } from '../data';
 import { load, store } from '../progress';
 
@@ -28,7 +28,7 @@ export class StoryScene extends Phaser.Scene {
   }
   create() {
     const p = load();
-    this.lines = null; this.focus = Math.min(p.done, parts.length - 1);
+    this.lines = null; this.shown = -1; this.focus = Math.min(p.done, parts.length - 1);
     const off = onAction(a => this.act(a));
     this.scale.on('resize', this.draw, this);
     this.events.once('shutdown', () => { off(); this.scale.off('resize', this.draw, this); });
@@ -63,59 +63,82 @@ export class StoryScene extends Phaser.Scene {
     store(p);
     this.lines = null; this.focus = Math.min(p.done, parts.length - 1); this.draw();
   }
+  private shown = -1;
   private draw() {
+    this.tweens.killAll();
     this.children.removeAll(true);
     const { width: w, height: h } = this.scale.gameSize;
     backdrop(this);
     if (h > w) text(this, w / 2, h / 2, 'TURN YOUR PHONE\nSIDEWAYS');
     else if (this.lines) this.drawTalk(w, h);
-    else this.drawMap(w);
+    else this.drawMap(w, h);
   }
   private drawTalk(w: number, h: number) {
     const p = parts[this.part], [who, line] = this.lines![this.i], name = load().name;
     if (p.art && this.textures.exists(p.art)) this.add.image(w / 2, h / 2, p.art).setDisplaySize(480, 270);
     else {
       scenery(this, fields.find(f => f.id === p.field)!, w, h);
-      text(this, w / 2, 80, p.place.toUpperCase(), 16, '#ff4562');
+      text(this, w / 2, 80, p.place.toUpperCase(), 16, '#ffa52b');
     }
     if (this.textures.exists('dialogue_box')) this.add.image(w / 2, 202, 'dialogue_box').setDisplaySize(460, 96);
-    else this.add.rectangle(w / 2, 202, 460, 96, 0x000000, 0.94).setStrokeStyle(3, 0xe0002a);
+    else this.add.rectangle(w / 2, 202, 460, 96, 0x000000, 0.94).setStrokeStyle(3, 0xf5820a);
     const cx = who ? w / 2 + 35 : w / 2;
     if (who) {
       const key = `icon_${slug(who)}`, x = w / 2 - 188;
-      this.add.rectangle(x, 202, 68, 68, 0xb80022).setStrokeStyle(3, 0xf7c35f);
+      this.add.rectangle(x, 202, 68, 68, 0xd95f00).setStrokeStyle(3, 0xf7c35f);
       if (this.textures.exists(key)) this.add.image(x, 202, key).setDisplaySize(64, 64);
       else text(this, x, 202, (who === '{name}' ? name : who.replace(/^Dr\. /, '')).slice(0, 3).toUpperCase(), 16);
     }
-    text(this, cx, 168, who.replace('{name}', name).toUpperCase(), 8, '#ff4562');
+    text(this, cx, 168, who.replace('{name}', name).toUpperCase(), 8, '#ffa52b');
     text(this, cx, 208, line.replaceAll('{name}', name)).setWordWrapWidth(360);
     this.add.zone(w / 2, h / 2, w, h).setInteractive().on('pointerup', () => this.advance());
   }
-  private drawMap(w: number) {
+  private drawMap(w: number, h: number) {
     const done = load().done;
     let start = 0, c = 0;
     while (c < chapters.length - 1 && this.focus >= start + chapters[c].parts.length) start += chapters[c++].parts.length;
     const list = chapters[c].parts, gap = (w - 80) / Math.max(1, list.length - 1), edge = Math.max(0, (w - 500) / 2);
-    const g = this.add.graphics().lineStyle(4, 0xe0002a);
+    const fresh = this.shown !== c, sel = parts[this.focus];
+    this.shown = c;
+    scenery(this, fields.find(f => f.id === sel.field)!, w, h);
+    this.add.rectangle(w / 2, h / 2, w, h, 0x000000, 0.6);
+    const g = this.add.graphics();
     const tab = (x: number, label: string, act?: () => void) => {
-      const box = this.add.rectangle(x, 30, 76, 24, act ? 0x111111 : 0x2a1030).setStrokeStyle(2, 0x000000);
-      if (act) box.setInteractive({ useHandCursor: true }).on('pointerup', act);
-      text(this, x, 30, label);
+      const box = slant(this, x, 28, 76, 28, act ? 0x000000 : 0x444444);
+      if (act) this.add.zone(x, 28, 84, 36).setInteractive({ useHandCursor: true }).on('pointerup', act);
+      text(this, x, 28, label);
+      return box;
     };
-    // Each chapter has its own map screen.
-    text(this, w / 2, 30, `CHAPTER ${c + 1}`, 16, '#ff4562');
-    text(this, w / 2, 52, chapters[c].title.toUpperCase());
+    slant(this, w / 2 + 5, 35, 230, 46, 0x000000).setAngle(-3);
+    slant(this, w / 2, 30, 230, 46, 0xf5820a).setAngle(-3);
+    text(this, w / 2, 22, `CHAPTER ${c + 1}`, 16).setAngle(-3);
+    text(this, w / 2, 42, chapters[c].title.toUpperCase()).setAngle(-3);
     tab(46 + edge, c ? `< CH ${c}` : 'MENU', () => { if (c) { this.focus = start - 1; this.draw(); } else wipeTo(this, 'menu'); });
     const after = start + list.length;
     if (c + 1 < chapters.length) tab(w - 46 - edge, done >= after ? `CH ${c + 2} >` : 'LOCKED', done >= after ? () => { this.focus = after; this.draw(); } : undefined);
-    list.forEach((p, n) => {
-      const i = start + n, x = 40 + n * gap, y = n % 2 ? 165 : 105;
-      if (n) g.lineBetween(x - gap, n % 2 ? 105 : 165, x, y);
-      const box = this.add.rectangle(x, y, 40, 40, i < done ? 0x2f7a35 : i === done ? 0xc4501a : 0x2a1030)
-        .setStrokeStyle(i === this.focus ? 4 : 2, i === this.focus ? 0xe0002a : 0x000000);
-      if (i <= done) box.setInteractive({ useHandCursor: true }).on('pointerup', () => { this.focus = i; this.talk(i, false); });
-      text(this, x, y, String(n + 1));
+    const at = (n: number) => ({ x: list.length > 1 ? 40 + n * gap : w / 2, y: n % 2 ? 160 : 100 });
+    list.forEach((_, n) => {
+      const i = start + n, { x, y } = at(n), on = i === this.focus, open = i <= done;
+      // Trail of footprints between stops.
+      if (n) for (let k = 1; k < 7; k++) {
+        const p = at(n - 1), px = p.x + (x - p.x) * k / 7, py = p.y + (y - p.y) * k / 7 + (k % 2 ? 4 : -4);
+        g.fillStyle(open ? 0xf5820a : 0x666666).fillTriangle(px - 4, py - 3, px + 5, py, px - 4, py + 3);
+      }
+      const size = on ? 38 : 30;
+      const ring = this.add.rectangle(0, 0, size + 8, size + 8, on ? 0xffffff : 0x000000);
+      const box = this.add.rectangle(0, 0, size, size, i < done ? 0xf5820a : open ? 0xd95f00 : 0x333333);
+      const node = this.add.container(x, y, [ring.setAngle(45), box.setAngle(45), text(this, 0, 0, open ? String(n + 1) : '?', on ? 16 : 12)]);
+      if (open) ring.setInteractive({ useHandCursor: true }).on('pointerup', () => { this.focus = i; this.talk(i, false); });
+      if (fresh) { node.setScale(0); this.tweens.add({ targets: node, scale: 1, delay: n * 70, duration: 280, ease: 'Back.easeOut' }); }
+      if (on) {
+        const claw = this.add.triangle(x, y - 40, 0, 0, 18, 0, 9, 14, 0xffffff);
+        this.tweens.add({ targets: claw, y: y - 34, duration: 400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      }
     });
-    text(this, w / 2 + 20, 222, parts[this.focus].name);
+    slant(this, w / 2 + 6, 222, 340, 50, 0xf5820a, 1, 12);
+    slant(this, w / 2, 218, 340, 50, 0x000000, 1, 12);
+    text(this, w / 2, 209, sel.name.toUpperCase(), 13).setWordWrapWidth(310);
+    text(this, w / 2, 231, `${sel.place.toUpperCase()}  -  ${this.focus < done ? 'CLEARED' : 'NEW'}`, 8, '#ffa52b');
+    this.add.zone(w / 2, 218, 340, 50).setInteractive({ useHandCursor: true }).on('pointerup', () => this.talk(this.focus, false));
   }
 }

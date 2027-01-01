@@ -9,7 +9,7 @@ export class WipeScene extends Phaser.Scene {
     const { width: w, height: h } = this.scale.gameSize, lean = h * 0.5;
     this.scene.bringToTop();
     const block = this.add.zone(0, 0, w, h).setOrigin(0).setInteractive();
-    const slabs = [0xe0002a, 0xffffff, 0x000000].map(c => this.add.graphics({ x: -w - lean * 2, y: 0 })
+    const slabs = [0xf5820a, 0xffffff, 0x000000].map(c => this.add.graphics({ x: -w - lean * 2, y: 0 })
       .fillStyle(c).fillTriangle(0, 0, w + lean, 0, w, h).fillTriangle(0, 0, w, h, -lean, h));
     this.tweens.add({ targets: slabs, x: 0, duration: 200, ease: 'Cubic.easeIn', delay: this.tweens.stagger(45, {}),
       onComplete: () => {

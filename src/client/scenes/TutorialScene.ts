@@ -8,13 +8,13 @@ const KEYS = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'DEL', 'OK'];
 // scene to show underneath, highlight box (x from screen width), Dr. Reese's line.
 const edge = (w: number) => Math.max(0, (w - 500) / 2);
 const STEPS: [string, (w: number) => number[], string][] = [
-  ['menu', w => [w / 2 - 168, 135, 102, 102], "Story first. That's where your partner is waiting, and every win there earns you something."],
-  ['menu', w => [w / 2 - 56, 135, 102, 102], 'Practice is for trying things out. No one gets hurt, so experiment.'],
-  ['menu', w => [w / 2 + 56, 135, 102, 102], 'Cards holds everything you have met. Tap your own dinosaur to spend stat points and swap moves.'],
-  ['battle', w => [w - edge(w) - 106, 204, 206, 112], 'These are your moves. The small square shows which colour each one beats. Tap one to play it.'],
+  ['menu', w => [w * 0.27 + 10, 74, 240, 46], "Story first. That's where your partner is waiting, and every win there earns you something."],
+  ['menu', w => [w * 0.27, 122, 200, 44], 'Practice is for trying things out. No one gets hurt, so experiment.'],
+  ['menu', w => [w * 0.27, 170, 200, 44], 'Cards holds everything you have met. Tap your own dinosaur to spend stat points and swap moves.'],
+  ['battle', w => [w - edge(w) - 96, 193, 196, 136], 'These are your moves. The small square shows which colour each one beats. Tap one to play it.'],
   ['battle', w => [66 + edge(w), 188, 132, 66], "Watch this. At zero HP your dinosaur is out, so don't let it get that far."],
-  ['battle', w => [w - edge(w) - 44, 110, 80, 88], 'Losing or tying builds energy. At three, tap your special to arm it, then pick a move.'],
-  ['battle', w => [w / 2, 172, 70, 94], "That's your partner, {name}. Look after each other out there."],
+  ['battle', w => [w / 2 - 68, 178, 80, 88], 'Losing or tying builds energy. At three, tap your special to arm it, then pick a move.'],
+  ['battle', w => [w / 2, 176, 70, 94], "That's your partner, {name}. Look after each other out there."],
 ];
 
 export class TutorialScene extends Phaser.Scene {
@@ -61,7 +61,7 @@ export class TutorialScene extends Phaser.Scene {
   }
   private reese(x: number, y: number) {
     if (this.textures.exists('dr_reese')) { const i = this.add.image(x, y, 'dr_reese'); i.setScale(Math.min(64 / i.width, 70 / i.height)); }
-    else { this.add.rectangle(x, y, 64, 70, 0xb80022).setStrokeStyle(3, 0xf7c35f); text(this, x, y, 'DR.\nREESE'); }
+    else { this.add.rectangle(x, y, 64, 70, 0xd95f00).setStrokeStyle(3, 0xf7c35f); text(this, x, y, 'DR.\nREESE'); }
   }
   private draw() {
     this.tweens.killAll();
@@ -72,10 +72,10 @@ export class TutorialScene extends Phaser.Scene {
       backdrop(this);
       this.reese(52, 56);
       text(this, w / 2 + 30, 40, "I'm Dr. Reese. Before anything else,\nwhat should we call you?");
-      text(this, w / 2, 92, this.name || '_', 16, '#ff4562');
+      text(this, w / 2, 92, this.name || '_', 16, '#ffa52b');
       KEYS.forEach((k, i) => {
         const x = w / 2 + (i % 7 - 3) * 46, y = 124 + Math.floor(i / 7) * 34;
-        this.add.rectangle(x, y, 40, 28, 0x111111).setStrokeStyle(i === this.focus ? 4 : 2, i === this.focus ? 0xe0002a : 0x000000)
+        this.add.rectangle(x, y, 40, 28, 0x111111).setStrokeStyle(i === this.focus ? 4 : 2, i === this.focus ? 0xf5820a : 0x000000)
           .setInteractive({ useHandCursor: true }).on('pointerup', () => { this.focus = i; this.press(k); });
         text(this, x, y, k);
       });
@@ -85,9 +85,9 @@ export class TutorialScene extends Phaser.Scene {
     const dim = (l: number, t: number, rw: number, rh: number) => this.add.rectangle(l, t, rw, rh, 0x000000, 0.72).setOrigin(0);
     dim(0, 0, w, y - bh / 2); dim(0, y + bh / 2, w, h - y - bh / 2);
     dim(0, y - bh / 2, x - bw / 2, bh); dim(x + bw / 2, y - bh / 2, w - x - bw / 2, bh);
-    this.tweens.add({ targets: this.add.rectangle(x, y, bw, bh).setStrokeStyle(4, 0xe0002a), alpha: 0.3, duration: 500, yoyo: true, repeat: -1 });
+    this.tweens.add({ targets: this.add.rectangle(x, y, bw, bh).setStrokeStyle(4, 0xf5820a), alpha: 0.3, duration: 500, yoyo: true, repeat: -1 });
     const top = y > 150 ? 52 : 214;
-    this.add.rectangle(w / 2, top, 460, 76, 0x000000, 0.96).setStrokeStyle(3, 0xe0002a);
+    this.add.rectangle(w / 2, top, 460, 76, 0x000000, 0.96).setStrokeStyle(3, 0xf5820a);
     this.reese(w / 2 - 192, top);
     text(this, w / 2 + 34, top, line.replace('{name}', load().name)).setWordWrapWidth(360);
     this.add.zone(w / 2, h / 2, w, h).setInteractive().on('pointerup', () => this.next());
