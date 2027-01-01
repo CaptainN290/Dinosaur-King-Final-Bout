@@ -16,24 +16,26 @@ import { BattleScene } from './scenes/BattleScene';
 function size() {
   const el = document.getElementById('game')!;
   const w = el.clientWidth || 270, h = el.clientHeight || 480;
-  return w > h ? { width: Math.max(480, Math.round(270 * w / h)), height: 270 } : { width: 270, height: Math.round(270 * h / w) };
+  if (h >= w) return { width: 270, height: Math.round(270 * h / w) };
+  // Match the screen's shape exactly; squarer screens get extra height instead of bars.
+  return w / h >= 480 / 270 ? { width: Math.round(270 * w / h), height: 270 } : { width: 480, height: Math.round(480 * h / w) };
 }
 await document.fonts.load('8px "Press Start 2P"').catch(() => {});
 await sync();
 const game = new Phaser.Game({
   type: Phaser.AUTO, parent: 'game', pixelArt: true, scene: [SplashScene, OptionsScene, TitleScene, MenuScene, StoryScene, CardsScene, BattleScene, TutorialScene],
-  scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, ...size() },
+  scale: { mode: Phaser.Scale.NONE, ...size() },
 });
-// Phones report the old size for a moment after rotating, so measure again a few times.
+// Some phones report rotation late or not at all, so also check the screen's size regularly.
+let last = '';
 function refit() {
+  const el = document.getElementById('game')!, now = `${el.clientWidth}x${el.clientHeight}`;
+  if (now === last) return;
+  last = now;
   window.scrollTo(0, 0);
-  game.scale.getParentBounds();
   const s = size();
-  if (s.width !== game.scale.width || s.height !== game.scale.height) game.scale.setGameSize(s.width, s.height);
-  game.scale.refresh();
+  game.scale.resize(s.width, s.height);
 }
-const settle = () => [50, 300, 800].forEach(t => setTimeout(refit, t));
-window.addEventListener('resize', settle);
-window.addEventListener('orientationchange', settle);
-window.visualViewport?.addEventListener('resize', settle);
+setInterval(refit, 250);
+window.addEventListener('resize', refit);
 document.addEventListener('gesturestart', e => e.preventDefault());

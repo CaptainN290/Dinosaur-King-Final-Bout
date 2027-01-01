@@ -3,12 +3,23 @@ import { noPoints, type Points } from '../shared/battle';
 export type Gear = { points: Points; moves: string[] };
 export type Progress = { name: string; done: number; unlocked: string[]; seen: string[]; gear: Record<string, Gear>; wins: number; losses: number; at: number; tutorial?: boolean };
 const KEY = 'dkfb-story';
+// The copy in memory is the truth, so play still counts if the phone refuses to store it.
+export let saveStatus = 'NOT SAVED YET';
+let memory = '';
 function read(): Progress {
   const blank = { name: '', done: 0, unlocked: [], seen: [], gear: {}, wins: 0, losses: 0, at: 0 };
-  try { return { ...blank, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { return blank; }
+  try { memory ||= localStorage.getItem(KEY) ?? ''; } catch { /* storage blocked */ }
+  try { return { ...blank, ...JSON.parse(memory || '{}') }; } catch { return blank; }
 }
-const write = (p: Progress) => { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* private mode */ } };
-const upload = (p: Progress) => fetch('/api/save', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(p) }).catch(() => {});
+function write(p: Progress) {
+  memory = JSON.stringify(p);
+  try { localStorage.setItem(KEY, memory); } catch { saveStatus = 'PHONE STORAGE BLOCKED'; }
+}
+const report = (status: number) => {
+  saveStatus = status < 300 ? 'SAVED TO DATABASE' : status === 503 ? 'NO DATABASE: PHONE ONLY' : `DATABASE ERROR ${status}`;
+};
+const upload = (p: Progress) => fetch('/api/save', { method: 'PUT', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify(p) })
+  .then(res => report(res.status), () => { saveStatus = 'OFFLINE: PHONE ONLY'; });
 export function load(): Progress {
   const p = read();
   // Parts finished before a new reward was added still grant it.
@@ -20,10 +31,11 @@ export function store(p: Progress) { p.at = Date.now(); write(p); upload(p); }
 export async function sync() {
   try {
     const res = await fetch('/api/save', { signal: AbortSignal.timeout(8000) });
+    report(res.status);
     if (!res.ok) return;
     const remote = (await res.json()).data as Progress | null, local = read();
     if (remote && remote.at >= local.at) write(remote); else if (local.name) await upload(load());
-  } catch { /* offline: keep playing from this phone */ }
+  } catch { saveStatus = 'OFFLINE: PHONE ONLY'; }
 }
 export const fits = (card: string, dino: string) => { const e = cards.find(c => c.id === card)?.element; return !e || e === dinos.find(d => d.id === dino)?.element; };
 export function gear(id: string): Gear {

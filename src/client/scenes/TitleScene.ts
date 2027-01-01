@@ -32,6 +32,6 @@ export class TitleScene extends Phaser.Scene {
       text(this, w / 2, h * 0.47, 'FINAL BOUT', 24, '#ff9a2e');
     }
     this.tweens.add({ targets: text(this, w / 2, h * 0.72, 'TAP TO START'), alpha: 0.15, duration: 600, yoyo: true, repeat: -1 });
-    text(this, w / 2, h - 24, 'Unofficial fan game');
+    text(this, w / 2, h - 24, 'Unofficial fan game - build 8');
   }
 }

@@ -55,6 +55,7 @@ export class TutorialScene extends Phaser.Scene {
   }
   private finish() {
     const p = load(); p.name ||= this.name || 'Alex'; p.tutorial = true; store(p);
+    if (this.under) { this.scene.stop(this.under); this.under = ''; } // before starting the menu, or it gets stopped again
     this.scene.start('menu');
   }
   private reese(x: number, y: number) {

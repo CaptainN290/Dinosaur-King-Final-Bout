@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { onAction } from '../input/actions';
+import { saveStatus } from '../progress';
 import { backdrop, text } from '../ui';
 
 export class OptionsScene extends Phaser.Scene {
@@ -32,6 +33,7 @@ export class OptionsScene extends Phaser.Scene {
     const { width: w, height: h } = this.scale.gameSize;
     backdrop(this);
     text(this, w / 2, 40, 'OPTIONS', 16, '#ff9a2e');
+    text(this, w / 2, h - 30, saveStatus);
     this.items().forEach(([label, act], i) => {
       const y = h / 2 + (i - 1) * 48, on = i === this.focus;
       this.add.rectangle(w / 2, y, 220, 36, 0x3a0a12).setStrokeStyle(on ? 4 : 2, on ? 0xff9a2e : 0x23050a)

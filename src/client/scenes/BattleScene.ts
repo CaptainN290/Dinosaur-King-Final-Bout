@@ -245,6 +245,8 @@ export class BattleScene extends Phaser.Scene {
     this.cameras.main.shake(150, 0.008);
     this.armed = false;
     if (!you.hp) this.fallen.push(you.dino.id);
-    if (!foe.hp || (!you.hp && !this.bench().length)) { const p = load(); if (you.hp > 0) p.wins++; else p.losses++; store(p); }
+    if (!foe.hp || (!you.hp && !this.bench().length)) { const p = load(); if (you.hp > 0) p.wins++; else p.losses++;
+      if (this.story && you.hp > 0) p.done = Math.max(p.done, this.story.part + 1); // saved the moment you win
+      store(p); }
   }
 }
