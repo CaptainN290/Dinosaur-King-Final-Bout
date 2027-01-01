@@ -1,61 +1,317 @@
-{"title":"The Shadow Behind the Cards","parts":[
-{"name":"The Evidence","place":"Taylor Research Lab","field":"lab2","lines":[
-["Dr. Reese","Sit down, all of you. These aren't shipments. Each record is one card, signed for on its own."],
-["Max","One? Then they're running out!"],
-["Dr. Reese","Or someone is choosing them. One at a time."],
-["Zoe","Picking them like... what, presents? Ew."],
-["Rex","Ours left with my parents. Every card. So whoever this is got them somewhere else."],
-["{name}","Somewhere, or some time?"],
-["Rex","...Further on than where I've been living. That's the part I don't like."],
-["","Daspletosaurus's card sits apart from the others. You keep it in your pocket anyway."]]},
-{"name":"The Delivery","place":"Abandoned Refinery","field":"plant","lines":[
-["Max","This is it? I was promised a warehouse."],
-["Zoe","You promised yourself a warehouse."],
-["{name}","One platform, one cradle, cables to nowhere. It's built to catch a single card."],
-["Rex","No controls on this side. Whoever sends it decides when."],
-["Zoe","So the Echelon just waits? Like us?"],
-["","Lights sweep the yard. A van, running dark until the last second."]]},
-{"name":"First Contact","place":"Loading Bay","field":"dock","lines":[
-["Echelon Operative","Children. Again. Step off the platform."],
-["Max","We're not children! ...Mostly!"],
-["{name}","Easy, boy. You don't have to go first."],
-["","Daspletosaurus strains forward, then stops. He looks back at you and waits."],
-["Zoe","Did you see that? He's waiting for you."]],
-"battle":{"foe":"styracosaurus","rival":"Echelon Operative"},
-"after":[["","The card lands in the cradle. You reach it first."],["Rex","Records too. Times, places. No name."],["Zoe","Hey! That's Cross, by the gate!"],["Max","Come back here! ...Aw, she's gone."]],"unlock":["styracosaurus"]},
-{"name":"A Familiar Signature","place":"Dr. Reese's Workshop","field":"bench","lines":[
-["Dr. Reese","The cradle's power coupling isn't Echelon work. Rex, you'd better look."],
-["Rex","I've seen this. Space Pirate hardware. Spectre used to hand them cards through rigs like this."],
-["Max","Then it's him! Spectre's back. Case closed."],
-["Zoe","A part isn't a person, Max. Anyone could bolt that on."],
-["Max","Why would anyone want to look like that guy?"],
-["Zoe","So people like you stop looking."],
-["Rex","...She's not wrong. I still think it might be him."]]},
-{"name":"The Message","place":"Listening Post","field":"signal","lines":[
-["{name}","Signal. It's scrambled three ways and it's meant for the Echelon."],
-["???","...the Ancient boy returned earlier than expected... the team was at the refinery... adjust..."],
-["Zoe","That was last night. We didn't tell anyone."],
-["Rex","It knows I came back. Echelon grunts don't even know my name."],
-["Max","Was that Spectre? It sounded all crunchy."],
-["Dr. Reese","The voice is rebuilt. I couldn't tell you if it's a man, a woman or a machine."],
-["{name}","The handshake came from a building across the valley. That's where they coordinate."]]},
-{"name":"Dr. Elena Cross","place":"Transfer Hub","field":"hub","lines":[
-["Dr. Cross","You found it. I'm almost proud."],
-["Zoe","Who's sending them?"],
-["Dr. Cross","You think this is about who? You've no idea how large the question is."],
-["Rex","Then tell me. You know what a card can do in the wrong century."],
-["Dr. Cross","I know what people do without one. They forget they can lose."],
-["","Daspletosaurus steps between you and Cross before you ask."],
-["{name}","I'm all right. Stay with me."]],
-"battle":{"foe":"suchomimus","rival":"Dr. Cross","hp":28},
-"after":[["Dr. Cross","Keep the building. It was only ever a door."],["Max","She did it again! How does she keep doing that?"],["{name}","He didn't chase her. He stayed."]],"unlock":["suchomimus"]},
-{"name":"Someone Is Watching","place":"Taylor Lab, Night","field":"quiet","lines":[
-["Max","So. Spectre. Who's with me?"],
-["Rex","Top of the list."],
-["Zoe","It's too neat. Nobody that careful leaves their old junk lying around."],
-["","Daspletosaurus folds down beside your chair and, for the first time, shuts his eyes while you're there."],
-["{name}","...Night, partner."],
-["","Somewhere else, a dark screen shows the lab window."],
-["???","You weren't supposed to come back, Rex."],
-["???","That makes this far more interesting."]]}
-]}
+{
+  "title": "The Shadow Behind the Cards",
+  "parts": [
+    {
+      "name": "The Evidence",
+      "place": "Taylor Research Lab",
+      "field": "lab2",
+      "lines": [
+        [
+          "Dr. Reese",
+          "I've gone through the records. These aren't bulk orders. Each entry is for a single card, collected separately."
+        ],
+        [
+          "Max",
+          "Just one at a time? That's a pretty slow way to build an army."
+        ],
+        [
+          "Dr. Reese",
+          "Unless they only want particular dinosaurs."
+        ],
+        [
+          "Zoe",
+          "So someone's choosing them, one by one?"
+        ],
+        [
+          "Rex",
+          "That still doesn't explain where they're getting them. Every card we knew about went to the future with my parents."
+        ],
+        [
+          "{name}",
+          "Then whoever's supplying Echelon could be from even further ahead?"
+        ],
+        [
+          "Rex",
+          "Maybe. But if that's true, they know a lot more about the future than we do."
+        ],
+        [
+          "",
+          "Daspletosaurus's card is clipped to your Dino Holder. The other recovered cards are spread across the table."
+        ]
+      ]
+    },
+    {
+      "name": "The Delivery",
+      "place": "Abandoned Refinery",
+      "field": "plant",
+      "lines": [
+        [
+          "Max",
+          "So this is the delivery site? I thought it'd be a little more... impressive."
+        ],
+        [
+          "Zoe",
+          "You were expecting a giant warehouse?"
+        ],
+        [
+          "Max",
+          "Maybe! Crates, trucks, people running around. You know, an actual delivery!"
+        ],
+        [
+          "{name}",
+          "There's only one platform. Looks like it's built to receive a single card."
+        ],
+        [
+          "Rex",
+          "And there are no controls on this side. Whoever's sending it can start the transfer whenever they want."
+        ],
+        [
+          "Zoe",
+          "Great. So we stand here and wait for them?"
+        ],
+        [
+          "",
+          "Headlights sweep across the yard. A van rolls in, its lights switching on at the last moment."
+        ]
+      ]
+    },
+    {
+      "name": "First Contact",
+      "place": "Loading Bay",
+      "field": "dock",
+      "lines": [
+        [
+          "Echelon Operative",
+          "You again? Walk away. This has nothing to do with you."
+        ],
+        [
+          "Max",
+          "It does when you're stealing Dinosaur Cards!"
+        ],
+        [
+          "{name}",
+          "Easy. Let's not rush in before we know what we're dealing with."
+        ],
+        [
+          "",
+          "Daspletosaurus steps forward, then pauses. He glances back at you, waiting for your signal."
+        ],
+        [
+          "Zoe",
+          "Looks like he's waiting for you to make the call."
+        ]
+      ],
+      "battle": {
+        "foe": "styracosaurus",
+        "rival": "Echelon Operative"
+      },
+      "after": [
+        [
+          "",
+          "The card settles into the receiving cradle. You reach it before the operative can."
+        ],
+        [
+          "Rex",
+          "There's a log here. Dates, locations... but no sender ID."
+        ],
+        [
+          "Zoe",
+          "Over there! That's Dr. Cross!"
+        ],
+        [
+          "Max",
+          "Hey! Stop! ...Aw, she's getting away!"
+        ]
+      ],
+      "unlock": [
+        "styracosaurus"
+      ]
+    },
+    {
+      "name": "A Familiar Signature",
+      "place": "Dr. Reese's Workshop",
+      "field": "bench",
+      "lines": [
+        [
+          "Dr. Reese",
+          "The coupling on this device doesn't match Echelon's other equipment. Rex, take a look."
+        ],
+        [
+          "Rex",
+          "I've seen something like this in the Space Pirates' equipment. Spectre was the one supplying them with Dinosaur Cards."
+        ],
+        [
+          "Max",
+          "Then it's Spectre! I knew he'd show up again!"
+        ],
+        [
+          "Zoe",
+          "Max, slow down. Recognising the technology doesn't tell us who's using it."
+        ],
+        [
+          "Max",
+          "But why use Space Pirate equipment unless you want people thinking about Spectre?"
+        ],
+        [
+          "Zoe",
+          "Maybe that's exactly what they want."
+        ],
+        [
+          "Rex",
+          "Could be. But we can't rule him out yet."
+        ]
+      ]
+    },
+    {
+      "name": "The Message",
+      "place": "Listening Post",
+      "field": "signal",
+      "lines": [
+        [
+          "{name}",
+          "There's still a signal coming from this console."
+        ],
+        [
+          "Dr. Reese",
+          "It's encrypted. I'll see what I can recover."
+        ],
+        [
+          "???",
+          "...Rex Ancient has returned earlier than expected. The D-Team has already reached the refinery. Change the next transfer..."
+        ],
+        [
+          "Zoe",
+          "Wait. That's from last night, isn't it? We never told anyone we were at the refinery."
+        ],
+        [
+          "Rex",
+          "The message knew I'd come back. Whoever sent it is keeping track of us."
+        ],
+        [
+          "Max",
+          "Do you think that was Spectre? I couldn't even make out the voice!"
+        ],
+        [
+          "Dr. Reese",
+          "It's been altered. There's no way to identify the speaker from this recording."
+        ],
+        [
+          "{name}",
+          "Can you trace where it came from?"
+        ],
+        [
+          "Dr. Reese",
+          "I've got a location. A building across the valley. It may be where they're coordinating these transfers."
+        ]
+      ]
+    },
+    {
+      "name": "Dr. Elena Cross",
+      "place": "Transfer Hub",
+      "field": "hub",
+      "lines": [
+        [
+          "Dr. Cross",
+          "I was wondering how long it would take you to find this place."
+        ],
+        [
+          "Zoe",
+          "Forget the building. Who's supplying you with the cards?"
+        ],
+        [
+          "Dr. Cross",
+          "You keep asking who sent them. Perhaps you should be asking why they were sent."
+        ],
+        [
+          "Rex",
+          "We know what Dinosaur Cards can do. We also know what happens when they're used carelessly."
+        ],
+        [
+          "Dr. Cross",
+          "And you still think this is about collecting dinosaurs. You really haven't understood anything."
+        ],
+        [
+          "",
+          "Daspletosaurus moves between you and Cross, lowering his head defensively."
+        ],
+        [
+          "{name}",
+          "It's okay. I'm right here."
+        ]
+      ],
+      "battle": {
+        "foe": "suchomimus",
+        "rival": "Dr. Cross",
+        "hp": 28
+      },
+      "after": [
+        [
+          "Dr. Cross",
+          "Take the building. It won't tell you who's sending the cards."
+        ],
+        [
+          "Max",
+          "How does she keep getting away?"
+        ],
+        [
+          "{name}",
+          "He didn't chase her. He stayed right here with me."
+        ]
+      ],
+      "unlock": [
+        "suchomimus"
+      ]
+    },
+    {
+      "name": "Someone Is Watching",
+      "place": "Taylor Lab, Night",
+      "field": "quiet",
+      "lines": [
+        [
+          "Max",
+          "So, we're all thinking Spectre, right?"
+        ],
+        [
+          "Rex",
+          "He's a possibility. The Space Pirate equipment points in his direction."
+        ],
+        [
+          "Zoe",
+          "Or someone wants us to think it does. It's almost too obvious."
+        ],
+        [
+          "Max",
+          "You think they planted it?"
+        ],
+        [
+          "Zoe",
+          "I'm saying we shouldn't decide who did it before we have proof."
+        ],
+        [
+          "Rex",
+          "Either way, we need to find out who's behind the transfers."
+        ],
+        [
+          "",
+          "Daspletosaurus settles beside your chair. For once, he doesn't keep watch over the room. He closes his eyes."
+        ],
+        [
+          "{name}",
+          "Getting comfortable, huh?"
+        ],
+        [
+          "",
+          "Somewhere else, an unseen observer watches the laboratory through a dark screen."
+        ],
+        [
+          "???",
+          "Rex Ancient. Your return wasn't part of the plan."
+        ],
+        [
+          "???",
+          "I'll have to make a few adjustments."
+        ]
+      ]
+    }
+  ]
+}
