@@ -1,3 +1,4 @@
+import { wipeTo } from '../transitions';
 import Phaser from 'phaser';
 import { onAction } from '../input/actions';
 import { saveStatus } from '../progress';
@@ -9,7 +10,7 @@ export class OptionsScene extends Phaser.Scene {
   create() {
     this.focus = 0;
     const off = onAction(a => {
-      if (a === 'back') this.scene.start('menu');
+      if (a === 'back') wipeTo(this, 'menu');
       else if (a === 'confirm') this.items()[this.focus][1]();
       else this.focus = (this.focus + (a === 'next' ? 1 : 2)) % 3;
       this.draw();
@@ -24,19 +25,19 @@ export class OptionsScene extends Phaser.Scene {
         this.sound.mute = !this.sound.mute;
         try { localStorage.setItem('dkfb-mute', this.sound.mute ? '1' : ''); } catch { /* private mode */ }
       }],
-      ['REPLAY TUTORIAL', () => this.scene.start('tutorial')],
-      ['BACK', () => this.scene.start('menu')],
+      ['REPLAY TUTORIAL', () => wipeTo(this, 'tutorial')],
+      ['BACK', () => wipeTo(this, 'menu')],
     ];
   }
   private draw() {
     this.children.removeAll(true);
     const { width: w, height: h } = this.scale.gameSize;
     backdrop(this);
-    text(this, w / 2, 40, 'OPTIONS', 16, '#ff9a2e');
+    text(this, w / 2, 40, 'OPTIONS', 16, '#ff4562');
     text(this, w / 2, h - 30, saveStatus);
     this.items().forEach(([label, act], i) => {
       const y = h / 2 + (i - 1) * 48, on = i === this.focus;
-      this.add.rectangle(w / 2, y, 220, 36, 0x3a0a12).setStrokeStyle(on ? 4 : 2, on ? 0xff9a2e : 0x23050a)
+      this.add.rectangle(w / 2, y, 220, 36, 0x111111).setStrokeStyle(on ? 4 : 2, on ? 0xe0002a : 0x000000)
         .setInteractive({ useHandCursor: true }).on('pointerup', () => { this.focus = i; act(); this.draw(); });
       text(this, w / 2, y, label);
     });

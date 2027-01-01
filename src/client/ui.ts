@@ -1,17 +1,22 @@
 import Phaser from 'phaser';
-export const FONT = '"Press Start 2P"';
-export function text(s: Phaser.Scene, x: number, y: number, t: string, size = 8, color = '#fff1c9') {
-  return s.add.text(Math.round(x), Math.round(y), t, { fontFamily: FONT, fontSize: `${size}px`, color, align: 'center',
-    stroke: '#23050a', strokeThickness: size > 8 ? 4 : 2, lineSpacing: 4, wordWrap: { width: s.scale.width - 16 } }).setOrigin(0.5);
+export const FONT = 'Anton';
+export function text(s: Phaser.Scene, x: number, y: number, t: string, size = 8, color = '#ffffff') {
+  return s.add.text(Math.round(x), Math.round(y), t, { fontFamily: FONT, fontSize: `${Math.round(size * 1.25)}px`, color, align: 'center',
+    stroke: '#000000', strokeThickness: size > 8 ? 4 : 2, wordWrap: { width: s.scale.width - 16 } }).setOrigin(0.5);
 }
-// Maroon field with stepped orange teeth along the top and bottom.
+// Black field, crimson diagonal, three claw slashes and a row of teeth.
 export function backdrop(s: Phaser.Scene, fill = true) {
   const { width: w, height: h } = s.scale.gameSize, g = s.add.graphics();
-  if (fill) g.fillStyle(0x6b1020).fillRect(0, 0, w, h);
-  g.fillStyle(0xf07d18).fillRect(0, 0, w, 4).fillRect(0, h - 4, w, 4);
-  for (let x = 0; x < w; x += 18) [18, 12, 6].forEach((tw, i) => {
-    g.fillRect(x + (18 - tw) / 2, 4 + i * 3, tw, 3).fillRect(x + (18 - tw) / 2, h - 7 - i * 3, tw, 3);
-  });
+  if (fill) {
+    g.fillStyle(0x000000).fillRect(0, 0, w, h);
+    g.fillStyle(0xb80022).fillTriangle(w * 0.45, 0, w, 0, w, h).fillTriangle(w * 0.45, 0, w, h, w * 0.2, h);
+    g.fillStyle(0xffffff).fillTriangle(w * 0.43, 0, w * 0.445, 0, w * 0.19, h);
+    g.fillStyle(0x000000, 0.35);
+    for (let i = 0; i < 3; i++) g.fillTriangle(w - 20 - i * 34, 10, w - 10 - i * 34, 16, w - 110 - i * 34, h * 0.7);
+  }
+  g.fillStyle(0xffffff);
+  for (let x = 0; x < w; x += 22) g.fillTriangle(x, h, x + 11, h - 9 - (x % 3) * 2, x + 22, h);
+  g.fillStyle(0xe0002a).fillTriangle(0, 0, w, 0, 0, 7);
 }
 // Battlefield: the owner's bg_<id>.png if present, otherwise simple drawn scenery.
 export function scenery(s: Phaser.Scene, f: { id: string; sky: string; ground: string; detail: string; shape: string }, w: number, h: number) {

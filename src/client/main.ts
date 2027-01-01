@@ -1,9 +1,8 @@
-import '@fontsource/press-start-2p';
 import { MenuScene } from './scenes/MenuScene';
 import { StoryScene } from './scenes/StoryScene';
 import { CardsScene } from './scenes/CardsScene';
 import { sync } from './progress';
-import './transitions';
+import { WipeScene } from './transitions';
 import { SplashScene } from './scenes/SplashScene';
 import './input/gamepad';
 import { OptionsScene } from './scenes/OptionsScene';
@@ -20,10 +19,10 @@ function size() {
   // Match the screen's shape exactly; squarer screens get extra height instead of bars.
   return w / h >= 480 / 270 ? { width: Math.round(270 * w / h), height: 270 } : { width: 480, height: Math.round(480 * h / w) };
 }
-await document.fonts.load('8px "Press Start 2P"').catch(() => {});
+await new FontFace('Anton', 'url(assets/fonts/Anton-Regular.ttf)').load().then(f => document.fonts.add(f)).catch(() => {});
 await sync();
 const game = new Phaser.Game({
-  type: Phaser.AUTO, parent: 'game', pixelArt: true, scene: [SplashScene, OptionsScene, TitleScene, MenuScene, StoryScene, CardsScene, BattleScene, TutorialScene],
+  type: Phaser.AUTO, parent: 'game', pixelArt: true, scene: [SplashScene, OptionsScene, TitleScene, MenuScene, StoryScene, CardsScene, BattleScene, TutorialScene, WipeScene],
   scale: { mode: Phaser.Scale.NONE, ...size() },
 });
 // Some phones report rotation late or not at all, so also check the screen's size regularly.

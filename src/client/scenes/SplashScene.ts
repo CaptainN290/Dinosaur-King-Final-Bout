@@ -1,3 +1,4 @@
+import { wipeTo } from '../transitions';
 import Phaser from 'phaser';
 import { onAction } from '../input/actions';
 
@@ -18,7 +19,7 @@ export class SplashScene extends Phaser.Scene {
       if (this.sound.locked) this.sound.once('unlocked', play); else play();
     }
     try { this.sound.mute = localStorage.getItem('dkfb-mute') === '1'; } catch { /* private mode */ }
-    const go = () => this.scene.start('title');
+    const go = () => wipeTo(this, 'title');
     const off = onAction(go);
     this.events.once('shutdown', off);
     this.time.delayedCall(2200, go);

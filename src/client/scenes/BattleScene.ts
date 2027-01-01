@@ -1,3 +1,4 @@
+import { wipeTo } from '../transitions';
 import Phaser from 'phaser';
 import { SIGNS, fighter, playTurn, aiPick, noPoints, spent, type Dino, type Card, type Fighter, type Sign } from '../../shared/battle';
 import { dinos, cards, fields } from '../data';
@@ -48,9 +49,9 @@ export class BattleScene extends Phaser.Scene {
     this.draw();
     
   }
-  private button(x: number, y: number, w: number, h: number, label: string, act: () => void, color = 0x3a0a12) {
+  private button(x: number, y: number, w: number, h: number, label: string, act: () => void, color = 0x111111) {
     const i = this.acts.push(act) - 1;
-    this.add.rectangle(x, y, w, h, color).setStrokeStyle(i === this.focus ? 4 : 2, i === this.focus ? 0xff9a2e : 0x23050a)
+    this.add.rectangle(x, y, w, h, color).setStrokeStyle(i === this.focus ? 4 : 2, i === this.focus ? 0xe0002a : 0x000000)
       .setInteractive({ useHandCursor: true }).on('pointerup', () => { act(); this.draw(); });
     text(this, x, y, label);
   }
@@ -67,9 +68,9 @@ export class BattleScene extends Phaser.Scene {
     this.swoop();
   }
   private drawSetup(mid: number) {
-    text(this, mid, 28, `YOUR DINOSAUR - ${load().wins}W ${load().losses}L`, 8, '#ff9a2e');
+    text(this, mid, 28, `YOUR DINOSAUR - ${load().wins}W ${load().losses}L`, 8, '#ff4562');
     this.cycle(52, this.story ? [...new Set(['daspletosaurus', ...this.owned()])] : this.owned(), this.dino, v => { this.dino = v; });
-    text(this, mid, 82, this.story ? this.story.rival.toUpperCase() : 'RIVAL', 8, '#ff9a2e');
+    text(this, mid, 82, this.story ? this.story.rival.toUpperCase() : 'RIVAL', 8, '#ff4562');
     this.cycle(106, this.story ? [this.rival] : dinos.filter(d => d.enemy && !d.later).map(d => d.id), this.rival, v => { this.rival = v; });
     this.cycle(132, this.story ? [this.field] : fields.map(f => f.id), this.field, v => { this.field = v; }, id => {
       const f = fields.find(x => x.id === id)!;
@@ -91,37 +92,37 @@ export class BattleScene extends Phaser.Scene {
   private card(x: number, y: number, f: Fighter, color: number) {
     this.add.rectangle(x, y, 62, 86, color).setStrokeStyle(3, 0xf7c35f);
     if (this.textures.exists(f.dino.id)) this.add.image(x, y - 8, f.dino.id).setDisplaySize(54, 54);
-    else { this.add.rectangle(x, y - 8, 54, 54, 0x23050a); text(this, x, y - 8, f.dino.name.replace('T. ', '').slice(0, 3).toUpperCase(), 16); }
+    else { this.add.rectangle(x, y - 8, 54, 54, 0x000000); text(this, x, y - 8, f.dino.name.replace('T. ', '').slice(0, 3).toUpperCase(), 16); }
     text(this, x, y + 33, f.dino.element.slice(0, 5).toUpperCase());
     if (this.textures.exists(`card_${f.dino.id}`)) this.add.image(x, y, `card_${f.dino.id}`).setDisplaySize(62, 86);
   }
   private status(y: number, f: Fighter) {
     text(this, 66 + this.edge, y, f.dino.name.length > 15 ? f.dino.name.replace('saurus', '.') : f.dino.name);
-    this.add.rectangle(16 + this.edge, y + 14, 100, 8, 0x23050a).setOrigin(0, 0.5);
+    this.add.rectangle(16 + this.edge, y + 14, 100, 8, 0x000000).setOrigin(0, 0.5);
     this.add.rectangle(16 + this.edge, y + 14, (100 * f.hp) / f.maxHp, 8, 0x5fd13a).setOrigin(0, 0.5);
     text(this, 66 + this.edge, y + 28, `HP ${f.hp}/${f.maxHp}`);
-    [0, 1, 2].forEach(i => this.add.rectangle(46 + this.edge + i * 20, y + 42, 14, 8, i < f.energy ? 0xffd23f : 0x23050a).setStrokeStyle(1, 0xf07d18));
+    [0, 1, 2].forEach(i => this.add.rectangle(46 + this.edge + i * 20, y + 42, 14, 8, i < f.energy ? 0xffd23f : 0x000000).setStrokeStyle(1, 0xe0002a));
   }
   private drawFight(you: Fighter, foe: Fighter, w: number, h: number) {
     const mid = w / 2, edge = this.edge = Math.max(0, (w - 500) / 2), R = w - edge; // clear of notches
     scenery(this, fields.find(f => f.id === this.field)!, w, h);
     // Duel mat: card zones facing each other.
-    for (const y of [62, 172]) for (const dx of y < 100 ? [-84, 0, 84] : [-84, 0]) this.add.rectangle(mid + dx, y, 76, 90).setStrokeStyle(1, 0xf07d18, 0.5);
+    for (const y of [62, 172]) for (const dx of y < 100 ? [-84, 0, 84] : [-84, 0]) this.add.rectangle(mid + dx, y, 76, 90).setStrokeStyle(1, 0xe0002a, 0.5);
     this.sprites = [this.wrap(() => this.card(mid, 172, you, 0xb5651d)), this.wrap(() => this.card(mid, 62, foe, 0x7a2f8f))];
     this.status(22, foe);
     this.status(166, you);
     for (let i = 0; i < 3; i++) {
-      this.add.rectangle(R - 108 + i * 36, 46, 30, 42, 0x6b1020).setStrokeStyle(2, 0xf07d18);
+      this.add.rectangle(R - 108 + i * 36, 46, 30, 42, 0xb80022).setStrokeStyle(2, 0xe0002a);
       text(this, R - 108 + i * 36, 46, '?');
     }
-    this.add.rectangle(mid, 118, 256, 24, 0x23050a, 0.9);
+    this.add.rectangle(mid, 118, 256, 24, 0x000000, 0.9);
     text(this, mid, 118, this.log).setWordWrapWidth(250);
     if (this.picking()) { this.drawPicker(w, h); return; }
     if (!you.hp || !foe.hp) {
-      this.add.rectangle(mid, h / 2, 300, 100, 0x23050a, 0.95).setStrokeStyle(3, 0xf07d18);
+      this.add.rectangle(mid, h / 2, 300, 100, 0x000000, 0.95).setStrokeStyle(3, 0xe0002a);
       text(this, mid, h / 2 - 22, you.hp ? 'YOU WIN!' : 'YOU LOSE', 16);
       const s = this.story;
-      if (s && you.hp) this.button(mid, h / 2 + 20, 180, 28, 'CONTINUE', () => this.scene.start('story', { won: s.part }));
+      if (s && you.hp) this.button(mid, h / 2 + 20, 180, 28, 'CONTINUE', () => wipeTo(this, 'story', { won: s.part }));
       else {
       this.button(mid - 72, h / 2 + 20, 128, 28, 'AGAIN', () => { this.you = undefined; this.focus = -1;  });
       this.button(mid + 72, h / 2 + 20, 128, 28, 'MENU', () => this.leave());
@@ -158,7 +159,7 @@ export class BattleScene extends Phaser.Scene {
     this.slash = false;
     const { width: w, height: h } = this.scale.gameSize;
     const block = this.add.zone(w / 2, h / 2, w, h).setInteractive();
-    const t = text(this, -220, h / 2, 'DINO SLASH!', 32, '#ff9a2e');
+    const t = text(this, -220, h / 2, 'DINO SLASH!', 32, '#ff4562');
     this.tweens.chain({ targets: t, onComplete: () => { t.destroy(); block.destroy(); },
       tweens: [{ x: w / 2, duration: 280, ease: 'Back.out' }, { x: w + 220, delay: 550, duration: 250, ease: 'Back.in' }] });
   }
@@ -189,8 +190,8 @@ export class BattleScene extends Phaser.Scene {
   private special(x: number, f: Fighter, act?: () => void) {
     const fx = f.dino.special, on = !!act && this.armed;
     if (act) this.button(x, 110, 72, 80, '', act, on ? 0xc4501a : 0x4a1a6b);
-    else this.add.rectangle(x, 110, 72, 80, 0x2a1030).setStrokeStyle(2, 0x23050a);
-    text(this, x, 79, 'SPECIAL', 8, '#ff9a2e');
+    else this.add.rectangle(x, 110, 72, 80, 0x2a1030).setStrokeStyle(2, 0x000000);
+    text(this, x, 79, 'SPECIAL', 8, '#ff4562');
     text(this, x, 99, fx.name.toUpperCase().replace(' ', '\n'));
     text(this, x, 123, [fx.bonus && `+${fx.bonus} DMG`, fx.heal && `HEAL ${fx.heal}`, fx.drain && 'DRAIN'].filter(Boolean).join('\n'));
     text(this, x, 142, f.energy < 3 ? `${f.energy}/3` : on ? 'ARMED' : 'READY');
@@ -222,7 +223,7 @@ export class BattleScene extends Phaser.Scene {
       const cw = 86 * to.k, ch = 120 * to.k, art = this.textures.exists(`card_${id}`);
       const face = art ? this.add.image(0, 0, `card_${id}`).setDisplaySize(cw, ch) : this.add.rectangle(0, 0, cw, ch, 0x3d3d3d);
       const c = this.add.container(from.x, from.y, [face]).setScale(from.k / to.k);
-      if (!o) c.add(this.add.rectangle(0, 0, cw + 4, ch + 4).setStrokeStyle(3, 0xff9a2e));
+      if (!o) c.add(this.add.rectangle(0, 0, cw + 4, ch + 4).setStrokeStyle(3, 0xe0002a));
       if (!art) c.add(text(this, 0, 0, o ? d.name.replace('T. ', '').slice(0, 3).toUpperCase()
         : `${d.name.toUpperCase().replace('SAURUS', '-\nSAURUS')}\n\nHP ${fighter(d, gear(d.id).points).maxHp}\n${d.element.toUpperCase()}`, o ? 16 : 8));
       face.setInteractive({ useHandCursor: true }).on('pointerup', () => {
@@ -235,7 +236,7 @@ export class BattleScene extends Phaser.Scene {
   }
   private leave() {
     this.focus = -1;
-    this.scene.start('menu');
+    wipeTo(this, 'menu');
   }
   private turn(sign: Sign) {
     const you = this.you!, foe = this.foe!;

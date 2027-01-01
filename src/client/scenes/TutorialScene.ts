@@ -1,3 +1,4 @@
+import { wipeTo } from '../transitions';
 import Phaser from 'phaser';
 import { takeOver, type Action } from '../input/actions';
 import { load, store } from '../progress';
@@ -56,11 +57,11 @@ export class TutorialScene extends Phaser.Scene {
   private finish() {
     const p = load(); p.name ||= this.name || 'Alex'; p.tutorial = true; store(p);
     if (this.under) { this.scene.stop(this.under); this.under = ''; } // before starting the menu, or it gets stopped again
-    this.scene.start('menu');
+    wipeTo(this, 'menu');
   }
   private reese(x: number, y: number) {
     if (this.textures.exists('dr_reese')) { const i = this.add.image(x, y, 'dr_reese'); i.setScale(Math.min(64 / i.width, 70 / i.height)); }
-    else { this.add.rectangle(x, y, 64, 70, 0x6b1020).setStrokeStyle(3, 0xf7c35f); text(this, x, y, 'DR.\nREESE'); }
+    else { this.add.rectangle(x, y, 64, 70, 0xb80022).setStrokeStyle(3, 0xf7c35f); text(this, x, y, 'DR.\nREESE'); }
   }
   private draw() {
     this.tweens.killAll();
@@ -71,10 +72,10 @@ export class TutorialScene extends Phaser.Scene {
       backdrop(this);
       this.reese(52, 56);
       text(this, w / 2 + 30, 40, "I'm Dr. Reese. Before anything else,\nwhat should we call you?");
-      text(this, w / 2, 92, this.name || '_', 16, '#ff9a2e');
+      text(this, w / 2, 92, this.name || '_', 16, '#ff4562');
       KEYS.forEach((k, i) => {
         const x = w / 2 + (i % 7 - 3) * 46, y = 124 + Math.floor(i / 7) * 34;
-        this.add.rectangle(x, y, 40, 28, 0x3a0a12).setStrokeStyle(i === this.focus ? 4 : 2, i === this.focus ? 0xff9a2e : 0x23050a)
+        this.add.rectangle(x, y, 40, 28, 0x111111).setStrokeStyle(i === this.focus ? 4 : 2, i === this.focus ? 0xe0002a : 0x000000)
           .setInteractive({ useHandCursor: true }).on('pointerup', () => { this.focus = i; this.press(k); });
         text(this, x, y, k);
       });
@@ -84,9 +85,9 @@ export class TutorialScene extends Phaser.Scene {
     const dim = (l: number, t: number, rw: number, rh: number) => this.add.rectangle(l, t, rw, rh, 0x000000, 0.72).setOrigin(0);
     dim(0, 0, w, y - bh / 2); dim(0, y + bh / 2, w, h - y - bh / 2);
     dim(0, y - bh / 2, x - bw / 2, bh); dim(x + bw / 2, y - bh / 2, w - x - bw / 2, bh);
-    this.tweens.add({ targets: this.add.rectangle(x, y, bw, bh).setStrokeStyle(4, 0xff9a2e), alpha: 0.3, duration: 500, yoyo: true, repeat: -1 });
+    this.tweens.add({ targets: this.add.rectangle(x, y, bw, bh).setStrokeStyle(4, 0xe0002a), alpha: 0.3, duration: 500, yoyo: true, repeat: -1 });
     const top = y > 150 ? 52 : 214;
-    this.add.rectangle(w / 2, top, 460, 76, 0x23050a, 0.96).setStrokeStyle(3, 0xf07d18);
+    this.add.rectangle(w / 2, top, 460, 76, 0x000000, 0.96).setStrokeStyle(3, 0xe0002a);
     this.reese(w / 2 - 192, top);
     text(this, w / 2 + 34, top, line.replace('{name}', load().name)).setWordWrapWidth(360);
     this.add.zone(w / 2, h / 2, w, h).setInteractive().on('pointerup', () => this.next());

@@ -1,3 +1,4 @@
+import { wipeTo } from '../transitions';
 import Phaser from 'phaser';
 import { SIGNS, fighter, spent, noPoints, type Card } from '../../shared/battle';
 import { load, store, gear, owns, fits, effect, type Gear } from '../progress';
@@ -42,10 +43,10 @@ export class CardsScene extends Phaser.Scene {
     this.events.once('shutdown', () => { off(); this.scale.off('resize', this.draw, this); });
     this.draw();
   }
-  private back() { if (this.open) { this.open = ''; this.focus = 0; } else this.scene.start('menu'); }
-  private button(x: number, y: number, w: number, h: number, label: string, act: () => void, color = 0x3a0a12) {
+  private back() { if (this.open) { this.open = ''; this.focus = 0; } else wipeTo(this, 'menu'); }
+  private button(x: number, y: number, w: number, h: number, label: string, act: () => void, color = 0x111111) {
     const i = this.acts.push(act) - 1, on = i === this.focus;
-    this.add.rectangle(x, y, w, h, color).setStrokeStyle(on ? 4 : 2, on ? 0xff9a2e : 0x23050a)
+    this.add.rectangle(x, y, w, h, color).setStrokeStyle(on ? 4 : 2, on ? 0xe0002a : 0x000000)
       .setInteractive({ useHandCursor: true }).on('pointerup', () => { if (this.dragged) return; this.focus = i; act(); this.draw(); });
     return [this.children.list[this.children.list.length - 1] as Phaser.GameObjects.Rectangle, text(this, x, y, label)];
   }
@@ -67,7 +68,7 @@ export class CardsScene extends Phaser.Scene {
     this.list = list;
     let top = 58;
     const section = (title: string, items: { id: string; key: string; label: string; detail: string; open?: boolean }[]) => {
-      list.add(text(this, mid, top, title, 8, '#ff9a2e'));
+      list.add(text(this, mid, top, title, 8, '#ff4562'));
       items.forEach((it, i) => {
         const x = mid + (i % 7 - 3) * 58, y = top + 46 + Math.floor(i / 7) * 80;
         const mine = owns(it.id), known = mine || seen.includes(it.id);
@@ -89,9 +90,9 @@ export class CardsScene extends Phaser.Scene {
     this.max = Math.max(0, top - (h - 52));
     this.scrollTo(this.scroll);
     // Header and footer cover tiles scrolled past them and block their taps.
-    [24, h - 24].forEach(y => this.add.rectangle(mid, y, w, 48, 0x6b1020).setInteractive());
+    [24, h - 24].forEach(y => this.add.rectangle(mid, y, w, 48, 0xb80022).setInteractive());
     backdrop(this, false);
-    text(this, mid, 30, 'CARD CATALOG', 16, '#ff9a2e');
+    text(this, mid, 30, 'CARD CATALOG', 16, '#ff4562');
     this.button(46 + Math.max(0, (this.scale.width - 500) / 2), 30, 60, 22, 'BACK', () => this.back());
     text(this, mid, h - 30, this.info);
   }
@@ -101,7 +102,7 @@ export class CardsScene extends Phaser.Scene {
     if (this.textures.exists('bg_card_detail')) this.add.image(mid, h / 2, 'bg_card_detail').setDisplaySize(w, h);
     else this.add.rectangle(mid, h / 2, w, h, 0x14343b);
     backdrop(this, false);
-    text(this, mid, 30, d.name.toUpperCase(), 16, '#ff9a2e');
+    text(this, mid, 30, d.name.toUpperCase(), 16, '#ff4562');
     if (this.textures.exists(d.id)) {
       const art = this.add.image(mid - 170, 128, d.id);
       art.setScale(Math.min(128 / art.width, 160 / art.height));
